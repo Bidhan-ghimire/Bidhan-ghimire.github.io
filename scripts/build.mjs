@@ -127,7 +127,7 @@ ${footer(prefix)}
     </div>
   </section>
   <section id="writing" class="writing wrap" aria-labelledby="writing-heading">
-    <div><p class="eyebrow ruled">Research record</p><h2 id="writing-heading">Thesis <em>&amp; talks</em></h2><p class="section-lead">My graduate work examined how combining spectral measurements changes what we can learn about soil.</p><a class="text-link" href="cv/">Academic CV</a></div>
+    <div><p class="eyebrow ruled">Research record</p><h2 id="writing-heading">Thesis <em>&amp; talks</em></h2><p class="section-lead">My graduate work examined how fusing sensor data changes what we can learn about soil.</p><a class="text-link" href="cv/">Academic CV</a></div>
     ${writingList()}
   </section>
   <section id="contact" class="contact" aria-labelledby="contact-heading"><div class="wrap contact-inner">
