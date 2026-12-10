@@ -12,7 +12,9 @@ async function build() {
   const linkedin = "https://www.linkedin.com/in/bidhan-ghimire";
   const thesis = "https://digitalcommons.unl.edu/biosysengdiss/139/";
   const program = "https://asabe.org/portals/0/events/2022%20aim/22aim%20technical%20presentation%20program%208.8.22.pdf#page=14";
-  const topics = [...new Set(projects.flatMap(project => project.topics))];
+  const availableTopics = new Set(projects.flatMap(project => project.topics));
+  const filterOrder = ["Robotics", "Vision", "Breeding data", "Soil sensing"];
+  const topics = [...new Set([...filterOrder, ...availableTopics])].filter(topic => availableTopics.has(topic));
   const esc = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   const formatDuration = seconds => `${Math.floor(Math.round(seconds) / 60)}:${String(Math.round(seconds) % 60).padStart(2, "0")}`;
   const play = '<span class="play-symbol" aria-hidden="true"></span>';
