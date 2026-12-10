@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+On 309 ground and drone image crops, I compared six ways to segment strawberry runners.
+
+00:00:08.000 --> 00:00:16.000
+I trained YOLO to locate runners. Each detection box prompted SAM to draw the outline of one runner.
+
+00:00:16.000 --> 00:00:24.000
+YOLOv7 + SAM scored highest in mean mask IoU, at 0.484. U-Net ResNet-50 reached 0.456 in 8.5 ms per image.

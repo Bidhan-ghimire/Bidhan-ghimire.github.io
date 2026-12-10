@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+I used 40 ground photographs to demonstrate how a runner count can stay linked to a specific plant.
+
+00:00:08.000 --> 00:00:16.000
+The model predicted two runners in ground image 3. Each detected runner adds one to the plant count.
+
+00:00:16.000 --> 00:00:24.000
+I linked each count to a trait, method and scale, then used BrAPI to send it to a local Breedbase record.
+
+00:00:24.000 --> 00:00:32.000
+All 40 records matched after retrieval. The check confirmed each plant ID, predicted count and source image.

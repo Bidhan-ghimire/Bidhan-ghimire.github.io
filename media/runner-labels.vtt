@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+I used 1,358 crops from ground and drone imagery to study how much hand labeling segmentation needs.
+
+00:00:08.000 --> 00:00:16.000
+Each run used the same 1,086 training crops. SAM drew masks on 0%, 25%, 50% or 80% of them.
+
+00:00:16.000 --> 00:00:24.000
+The example masks show where predictions follow human outlines and where they include background.
+
+00:00:24.000 --> 00:00:32.000
+Across three runs, mean validation mask mAP50 fell from 0.709 with all human labels to 0.503 with 80% SAM.

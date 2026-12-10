@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+I photographed a table-grape cluster from several angles and used YOLO to isolate it.
+
+00:00:08.000 --> 00:00:16.000
+Matching details across camera views let me reconstruct the cluster as a 3D point cloud.
+
+00:00:16.000 --> 00:00:24.000
+I removed stray points, fitted a watertight mesh and used a visible 14 cm scale to measure volume.
+
+00:00:24.000 --> 00:00:32.000
+For this cluster, the mesh gave 374 cm³. Water displacement gave 444 cm³, a 15.8% difference.

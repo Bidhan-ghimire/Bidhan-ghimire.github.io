@@ -1,0 +1,223 @@
+[
+  {
+    "slug": "chicgrasp",
+    "title": "ChicGrasp in Isaac Sim",
+    "label": "Robot learning",
+    "topics": [
+      "Robotics"
+    ],
+    "type": "Simulation replication",
+    "summary": "Teaching a dual-jaw gripper to lift a chicken model from demonstrations in simulation.",
+    "question": "Can a policy learned from scripted grasps lift a chicken model from positions it has never seen?",
+    "method": "I built a partial replication of the ChicGrasp workflow in NVIDIA Isaac Sim and Isaac Lab. I recorded scripted demonstrations, trained a diffusion policy, and tested it at ten held-out positions. Two fixed cameras supplied observations and a third camera recorded the gripper’s view.",
+    "value": "18 of 30",
+    "metric": "successful simulated trials",
+    "result": "The policy succeeded in 18 of 30 trials across ten held-out positions and three seeded rounds. The evaluation used a temporary attachment during the grasp. Physical gripping performance remains an open question.",
+    "credit": "Simulation and chicken model by Bidhan Ghimire. Gripper CAD by Amirreza Davar and colleagues. UR10e and scene assets from NVIDIA Isaac Sim.",
+    "links": [
+      [
+        "Code & recordings",
+        "https://github.com/Bidhan-ghimire/chicgrasp_isaacsim"
+      ],
+      [
+        "Evaluation results",
+        "https://github.com/Bidhan-ghimire/chicgrasp_isaacsim/blob/main/results/HC_18_OF_30.json"
+      ],
+      [
+        "Original ChicGrasp paper",
+        "https://doi.org/10.1002/adrr.202500149"
+      ]
+    ]
+  },
+  {
+    "slug": "runner-benchmark",
+    "title": "Segmenting strawberry runners",
+    "label": "Field phenotyping",
+    "topics": [
+      "Vision"
+    ],
+    "type": "Model comparison",
+    "summary": "Comparing detector-prompted SAM with four U-Nets on thin stems in ground and drone imagery.",
+    "question": "Which models can trace a strawberry runner when it is only a few pixels wide?",
+    "method": "I adapted a YOLO and Segment Anything workflow from cotton-boll research to strawberry runners. I compared two detector-prompted SAM pipelines with four U-Net variants on ground imagery and drone images captured at heights of 5 and 10 metres.",
+    "value": "0.484",
+    "metric": "mean mask IoU for YOLOv7 + SAM",
+    "result": "YOLOv7 with SAM had the highest mean intersection over union across three runs on 309 validation crops. U-Net with a ResNet-50 encoder reached 0.456 and ran at 8.5 ms per image, compared with 104 ms for YOLOv7 with SAM in this benchmark.",
+    "credit": "Field imagery and annotations by Zhou et al. (2025), Dryad, CC0. Comparisons and model outputs by Bidhan Ghimire. The two-stage approach draws on Reddy et al. (2024).",
+    "links": [
+      [
+        "Code & results",
+        "https://github.com/Bidhan-ghimire/Strawberry-Runner-Segmentation-Using-YOLO-Model-and-Segment-Anything-Model-SAM"
+      ],
+      [
+        "Field dataset",
+        "https://doi.org/10.5061/dryad.bzkh189nw"
+      ],
+      [
+        "Cotton-boll study",
+        "https://www.mdpi.com/2072-4292/16/23/4346"
+      ]
+    ]
+  },
+  {
+    "slug": "grape-volume",
+    "title": "Grape volume from phone images",
+    "label": "3D reconstruction",
+    "topics": [
+      "Vision"
+    ],
+    "type": "Method replication",
+    "summary": "Reconstructing a grape cluster in 3D and checking its estimated volume by water displacement.",
+    "question": "How closely can a 3D model built from phone photographs recover the volume of one grape cluster?",
+    "method": "I photographed a grape cluster from several angles, segmented it with YOLO, and reconstructed a point cloud with structure from motion. I cleaned and scaled the cloud and calculated volume from a watertight mesh. This replicates the cluster-volume portion of a study by Upadhyaya, Paudel, and Karkee.",
+    "value": "373.56 cm³",
+    "metric": "estimated volume of one cluster",
+    "result": "Water displacement gave a reference measurement of 443.60 cm³. The reconstruction was 15.79% lower for this cluster. More clusters would be needed to estimate typical error.",
+    "credit": "Grape photographs, reconstruction, and water-displacement comparison by Bidhan Ghimire. Method adapted from Upadhyaya, Paudel, and Karkee (2025).",
+    "links": [
+      [
+        "Code & figures",
+        "https://github.com/Bidhan-ghimire/berry-volume-replication"
+      ],
+      [
+        "Original study",
+        "https://doi.org/10.1016/j.atech.2025.101592"
+      ]
+    ]
+  },
+  {
+    "slug": "plant-records",
+    "title": "From field images to breeding records",
+    "label": "Plant phenotyping",
+    "topics": [
+      "Vision",
+      "Breeding data"
+    ],
+    "type": "Data integration",
+    "summary": "Turning photographs of strawberry plants into runner counts that can be stored and retrieved in Breedbase.",
+    "question": "Can a runner count from a field photograph arrive in a breeding database with the right plant, trait, and measurement method?",
+    "method": "I connected YOLO detections to plant identifiers, a standardized trait, and a local measurement method. I submitted the observations through BrAPI to a local Breedbase installation, retrieved them, and compared them with the original records.",
+    "value": "40 of 40",
+    "metric": "plant records matched after retrieval",
+    "result": "The detector predicted 72 runners across 40 images. All 40 stored records matched the values submitted. This check measures the integrity of the database round trip. Detection accuracy is a separate question.",
+    "credit": "Field imagery by Zhou et al. (2025), Dryad, CC0. Detection overlays and BrAPI workflow by Bidhan Ghimire.",
+    "links": [
+      [
+        "Code & example records",
+        "https://github.com/Bidhan-ghimire/plant-images-to-breeding-records"
+      ],
+      [
+        "Walkthrough notebook",
+        "https://github.com/Bidhan-ghimire/plant-images-to-breeding-records/blob/main/runner_to_breedbase.ipynb"
+      ],
+      [
+        "Field dataset",
+        "https://doi.org/10.5061/dryad.bzkh189nw"
+      ]
+    ]
+  },
+  {
+    "slug": "runner-labels",
+    "title": "How many masks need a human?",
+    "label": "Annotation study",
+    "topics": [
+      "Vision"
+    ],
+    "type": "Label-budget experiment",
+    "summary": "Measuring what changes when SAM supplies part of the mask labels used to train a runner detector.",
+    "question": "How much segmentation accuracy is retained when only some training images receive hand-drawn masks?",
+    "method": "I varied the share of images labeled with SAM, trained YOLO11x segmentation models, and evaluated each configuration on the same set of 272 validation crops. The experiment included ground and aerial views and used three seeds.",
+    "value": "0.709",
+    "metric": "mean mask mAP50 with all-human labels",
+    "result": "Using SAM labels on half the training images gave a mean mask mAP50 of 0.590. At 80% SAM labels it fell to 0.503. The label budget counted training images that received hand-drawn masks.",
+    "credit": "Field imagery and original annotations by Zhou et al. (2025), Dryad, CC0. Label-budget experiments and figures by Bidhan Ghimire.",
+    "links": [
+      [
+        "Code & validation figures",
+        "https://github.com/Bidhan-ghimire/strawberry-runner-repro/tree/detail-sam-study"
+      ],
+      [
+        "Field dataset",
+        "https://doi.org/10.5061/dryad.bzkh189nw"
+      ]
+    ]
+  },
+  {
+    "slug": "breeding-assistant",
+    "title": "BreedAPI Chat Agent",
+    "label": "Breeding informatics",
+    "topics": [
+      "Breeding data"
+    ],
+    "type": "Interactive software",
+    "summary": "A conversational assistant for exploring sweetpotato breeding data and reviewing the evidence behind an answer.",
+    "question": "Can a breeder ask a question in everyday language and trace the answer back to the measurements?",
+    "method": "I connected a coordinator, a data retriever, and an analyst to a BrAPI-compliant database through the Model Context Protocol. The public demo uses SweetPotatoBase. A user can inspect the study and trait, review a preview of the returned rows, and check the calculation.",
+    "value": "82 of 164",
+    "metric": "correct numeric answers in the October 2026 benchmark",
+    "result": "On 164 single-statistic questions against SweetPotatoBase, the assistant gave 82 correct numbers and eight incorrect ones. It returned no numeric result on 36 questions and stopped without an answer on 38. The demo lets a breeder inspect the scope, units, and calculation behind an answer.",
+    "credit": "BreedAPI Chat Agent software and workflow by Bidhan Ghimire. Public breeding records are served by SweetPotatoBase through BrAPI.",
+    "links": [
+      [
+        "Try the live demo",
+        "https://huggingface.co/spaces/bidhanghimire/brapi-breeding-assistant"
+      ],
+      [
+        "Source code",
+        "https://github.com/Bidhan-ghimire/BrAPI-breeding-data-assistant"
+      ]
+    ]
+  },
+  {
+    "slug": "soil-fusion",
+    "title": "Sensor fusion for soil nutrients",
+    "label": "Soil spectroscopy",
+    "topics": [
+      "Soil sensing"
+    ],
+    "type": "Master’s thesis",
+    "summary": "Testing five ways to combine visible, infrared, and X-ray spectra to predict five soil nutrients.",
+    "question": "When does combining sensors improve a soil nutrient prediction over a single spectrum?",
+    "method": "For my master’s thesis at the University of Nebraska–Lincoln, I compared five fusion methods using visible and near-infrared, mid-infrared, and X-ray fluorescence spectra. The targets were nitrogen, phosphorus, potassium, calcium, and magnesium.",
+    "value": "5 methods",
+    "metric": "compared across three sensor modalities",
+    "result": "Mid-level fusion improved R² by 0.1% to 18%, depending on the nutrient and method. Gains for phosphorus were negligible. The thesis reports the individual-sensor baselines and errors alongside the fusion results.",
+    "credit": "Thesis, analyses, and result figures by Bidhan Ghimire, University of Nebraska–Lincoln (2023).",
+    "links": [
+      [
+        "Read the thesis",
+        "https://digitalcommons.unl.edu/biosysengdiss/139/"
+      ],
+      [
+        "Code & result tables",
+        "https://github.com/Bidhan-ghimire/soil-spectroscopy-fusion-thesis"
+      ]
+    ]
+  },
+  {
+    "slug": "road-scenes",
+    "title": "Segmenting road scenes",
+    "label": "Scene understanding",
+    "topics": [
+      "Vision"
+    ],
+    "type": "Team capstone",
+    "summary": "A graduate capstone comparing DeepLabV3+ encoders for pixel-level recognition in street imagery.",
+    "question": "How well can a segmentation model distinguish road surfaces, vehicles, and other classes pixel by pixel?",
+    "method": "Our University of Nebraska–Lincoln capstone team evaluated DeepLabV3+ with ResNet-18 and ResNet-50 encoders on CamVid and Cityscapes imagery. The repository includes training notebooks, class-level evaluations, and the team report.",
+    "value": "0.693",
+    "metric": "mean IoU at 512 × 512 pixels on CamVid",
+    "result": "In Table 3.1 of our capstone report, increasing input resolution from 256 × 256 to 512 × 512 raised mean intersection over union from 0.644 to 0.693 on CamVid. At 256 × 256, the model recovered 97% of road pixels and 14% of column or pole pixels.",
+    "credit": "Spring 2022 team capstone by Bidhan Ghimire, Prashant Subedi, Amit K Rai, and Khalid Alkady, University of Nebraska–Lincoln.",
+    "links": [
+      [
+        "Code & notebooks",
+        "https://github.com/Bidhan-ghimire/semantic-segmentation-for-autonomous-driving"
+      ],
+      [
+        "Team report",
+        "https://github.com/Bidhan-ghimire/semantic-segmentation-for-autonomous-driving/blob/main/docs/Project_Document__CSCE_879_Class_Project_Deep_Squad.pdf"
+      ]
+    ]
+  }
+]

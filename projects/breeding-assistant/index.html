@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>BreedAPI Chat Agent | Bidhan Ghimire</title>
+  <meta name="description" content="A conversational assistant for exploring sweetpotato breeding data and reviewing the evidence behind an answer.">
+  <link rel="canonical" href="https://bidhan-ghimire.github.io/projects/breeding-assistant/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BreedAPI Chat Agent | Bidhan Ghimire">
+  <meta property="og:description" content="A conversational assistant for exploring sweetpotato breeding data and reviewing the evidence behind an answer.">
+  <meta property="og:url" content="https://bidhan-ghimire.github.io/projects/breeding-assistant/">
+  <meta property="og:image" content="https://bidhan-ghimire.github.io/media/breeding-assistant.webp">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../" aria-label="Bidhan Ghimire, home"><span class="monogram" aria-hidden="true">bg</span><span>Bidhan Ghimire</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#writing">Writing</a>
+      <a href="../../cv/">CV</a>
+      <a class="nav-contact" href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap project-page">
+      <a class="back-link" href="../../#projects">All research projects</a>
+      <div class="detail-heading"><p class="eyebrow ruled">Breeding informatics <span> / </span> Interactive software</p><h1>BreedAPI Chat Agent</h1><p class="detail-intro">A conversational assistant for exploring sweetpotato breeding data and reviewing the evidence behind an answer.</p></div>
+      <div class="project-layout">
+        <div class="film-block" id="film"><video controls playsinline preload="none" poster="../../media/breeding-assistant.webp" width="1024" height="576" aria-label="BreedAPI Chat Agent project film" aria-description="One mark per benchmark question. Four colors indicate the four reported answer outcomes.">
+          <source src="../../media/breeding-assistant.mp4" type="video/mp4"><track kind="captions" src="../../media/breeding-assistant.vtt" srclang="en" label="English">
+          <a href="../../media/breeding-assistant.mp4">Open project film</a>
+        </video><div class="film-foot"><span>Project film · 0:25 · Silent, captioned</span><a href="../../media/breeding-assistant.mp4">Open video file</a></div>
+        <details class="transcript" id="transcript"><summary>Film transcript</summary><ol><li><span>0:00</span><div><strong>Ask a question</strong><p>The public demo accepts questions about studies and traits recorded in SweetPotatoBase.</p></div></li>
+<li><span>0:08</span><div><strong>Review the request</strong><p>The assistant shows the database and retrieval scope before asking for approval.</p></div></li>
+<li><span>0:16</span><div><strong>Test the answers</strong><p>An October 2026 benchmark graded 164 single-statistic questions. The assistant returned 82 correct numbers.</p></div></li></ol></details>
+        </div>
+        <aside class="project-resources"><p class="small-label">Project resources</p><a class="resource-main" href="https://huggingface.co/spaces/bidhanghimire/brapi-breeding-assistant">Try the live demo</a>
+<a href="https://github.com/Bidhan-ghimire/BrAPI-breeding-data-assistant">Source code</a></aside>
+      </div>
+      <section class="findings"><div class="metric"><span>82 of 164</span><p>correct numeric answers in the October 2026 benchmark</p></div><div><h2>Research question</h2><p class="question">Can a breeder ask a question in everyday language and trace the answer back to the measurements?</p><h2>Approach</h2><p>I connected a coordinator, a data retriever, and an analyst to a BrAPI-compliant database through the Model Context Protocol. The public demo uses SweetPotatoBase. A user can inspect the study and trait, review a preview of the returned rows, and check the calculation.</p><h2>Results</h2><p>On 164 single-statistic questions against SweetPotatoBase, the assistant gave 82 correct numbers and eight incorrect ones. It returned no numeric result on 36 questions and stopped without an answer on 38. The demo lets a breeder inspect the scope, units, and calculation behind an answer.</p></div></section>
+      <aside class="credits"><h2>Credits</h2><p>BreedAPI Chat Agent software and workflow by Bidhan Ghimire. Public breeding records are served by SweetPotatoBase through BrAPI.</p></aside>
+    </main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="footer-name" href="../../">Bidhan Ghimire</a>
+      <div><a href="https://github.com/Bidhan-ghimire">GitHub</a><a href="https://www.linkedin.com/in/bidhan-ghimire">LinkedIn</a></div></div></footer>
+</body>
+</html>

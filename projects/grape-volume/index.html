@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>Grape volume from phone images | Bidhan Ghimire</title>
+  <meta name="description" content="Reconstructing a grape cluster in 3D and checking its estimated volume by water displacement.">
+  <link rel="canonical" href="https://bidhan-ghimire.github.io/projects/grape-volume/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Grape volume from phone images | Bidhan Ghimire">
+  <meta property="og:description" content="Reconstructing a grape cluster in 3D and checking its estimated volume by water displacement.">
+  <meta property="og:url" content="https://bidhan-ghimire.github.io/projects/grape-volume/">
+  <meta property="og:image" content="https://bidhan-ghimire.github.io/media/grape-volume.webp">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../" aria-label="Bidhan Ghimire, home"><span class="monogram" aria-hidden="true">bg</span><span>Bidhan Ghimire</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#writing">Writing</a>
+      <a href="../../cv/">CV</a>
+      <a class="nav-contact" href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap project-page">
+      <a class="back-link" href="../../#projects">All research projects</a>
+      <div class="detail-heading"><p class="eyebrow ruled">3D reconstruction <span> / </span> Method replication</p><h1>Grape volume from phone images</h1><p class="detail-intro">Reconstructing a grape cluster in 3D and checking its estimated volume by water displacement.</p></div>
+      <div class="project-layout">
+        <div class="film-block" id="film"><video controls playsinline preload="none" poster="../../media/grape-volume.webp" width="1024" height="576" aria-label="Grape volume from phone images project film" aria-description="A phone photograph of a grape cluster beside the reconstructed surface used to estimate its volume.">
+          <source src="../../media/grape-volume.mp4" type="video/mp4"><track kind="captions" src="../../media/grape-volume.vtt" srclang="en" label="English">
+          <a href="../../media/grape-volume.mp4">Open project film</a>
+        </video><div class="film-foot"><span>Project film · 0:32 · Silent, captioned</span><a href="../../media/grape-volume.mp4">Open video file</a></div>
+        <details class="transcript" id="transcript"><summary>Film transcript</summary><ol><li><span>0:00</span><div><strong>Photograph the cluster</strong><p>I photographed a table-grape cluster from several angles and used YOLO to isolate it.</p></div></li>
+<li><span>0:08</span><div><strong>Reconstruct the surface</strong><p>Matching details across camera views let me reconstruct the cluster as a 3D point cloud.</p></div></li>
+<li><span>0:16</span><div><strong>Fit and scale the mesh</strong><p>I removed stray points, fitted a watertight mesh and used a visible 14 cm scale to measure volume.</p></div></li>
+<li><span>0:24</span><div><strong>Check against water displacement</strong><p>For this cluster, the mesh gave 374 cm³. Water displacement gave 444 cm³, a 15.8% difference.</p></div></li></ol></details>
+        </div>
+        <aside class="project-resources"><p class="small-label">Project resources</p><a class="resource-main" href="https://github.com/Bidhan-ghimire/berry-volume-replication">Code &amp; figures</a>
+<a href="https://doi.org/10.1016/j.atech.2025.101592">Original study</a></aside>
+      </div>
+      <section class="findings"><div class="metric"><span>373.56 cm³</span><p>estimated volume of one cluster</p></div><div><h2>Research question</h2><p class="question">How closely can a 3D model built from phone photographs recover the volume of one grape cluster?</p><h2>Approach</h2><p>I photographed a grape cluster from several angles, segmented it with YOLO, and reconstructed a point cloud with structure from motion. I cleaned and scaled the cloud and calculated volume from a watertight mesh. This replicates the cluster-volume portion of a study by Upadhyaya, Paudel, and Karkee.</p><h2>Results</h2><p>Water displacement gave a reference measurement of 443.60 cm³. The reconstruction was 15.79% lower for this cluster. More clusters would be needed to estimate typical error.</p></div></section>
+      <aside class="credits"><h2>Credits</h2><p>Grape photographs, reconstruction, and water-displacement comparison by Bidhan Ghimire. Method adapted from Upadhyaya, Paudel, and Karkee (2025).</p></aside>
+    </main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="footer-name" href="../../">Bidhan Ghimire</a>
+      <div><a href="https://github.com/Bidhan-ghimire">GitHub</a><a href="https://www.linkedin.com/in/bidhan-ghimire">LinkedIn</a></div></div></footer>
+</body>
+</html>

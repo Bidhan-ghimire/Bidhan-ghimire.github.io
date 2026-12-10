@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Our UNL team trained DeepLabV3+ to label each pixel. This is a prediction on a held-out CamVid image.
+
+00:00:08.000 --> 00:00:16.000
+On CamVid, mean IoU rose from 0.644 at 256 × 256 pixels to 0.693 at 512 × 512.
+
+00:00:16.000 --> 00:00:24.000
+The 256-pixel model recovered 97% of road pixels and 14% of column or pole pixels.

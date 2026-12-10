@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>Bidhan Ghimire | Agricultural engineering research</title>
+  <meta name="description" content="Research portfolio of Bidhan Ghimire. Explore project films, code, and results in agricultural computer vision, robot learning, breeding data, and soil sensing.">
+  <link rel="canonical" href="https://bidhan-ghimire.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bidhan Ghimire | Agricultural engineering research">
+  <meta property="og:description" content="Research portfolio of Bidhan Ghimire. Explore project films, code, and results in agricultural computer vision, robot learning, breeding data, and soil sensing.">
+  <meta property="og:url" content="https://bidhan-ghimire.github.io/">
+  <meta property="og:image" content="https://bidhan-ghimire.github.io/assets/field-detection.webp">
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="preload" href="./assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./" aria-label="Bidhan Ghimire, home"><span class="monogram" aria-hidden="true">bg</span><span>Bidhan Ghimire</span></a>
+    <nav aria-label="Main navigation">
+      <a href="./#projects">Projects</a>
+      <a href="./#writing">Writing</a>
+      <a href="./cv/">CV</a>
+      <a class="nav-contact" href="./#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="intro">
+    <div class="hero-copy">
+      <p class="eyebrow ruled">Agricultural engineering</p>
+      <h1 id="intro">Bidhan <em>Ghimire</em></h1>
+      <p class="intro-copy">I build computer vision and sensing tools for agriculture. I study how to trace strawberry runners, measure fruit in 3D, and teach robots to grasp through demonstration.</p>
+      <div class="hero-actions"><a class="button primary" href="#projects">Explore projects</a><a class="text-link" href="cv/">View my CV</a></div>
+      <div class="profile-line"><img src="assets/bidhan.webp" alt="Bidhan Ghimire" width="44" height="44"><div><strong>M.S. in Biosystems Engineering</strong><span>University of Nebraska–Lincoln</span></div></div>
+    </div>
+    <figure class="field-view">
+      <div class="field-frame">
+        <img id="field-photo" src="assets/field-detection.webp" alt="A strawberry plant in ground image 6 with three runners outlined by the detector." width="478" height="381" fetchpriority="high">
+        <span class="field-id">Ground image 06</span>
+        <div class="field-options" role="group" aria-label="Field image display" hidden>
+          <button type="button" data-view="photo" aria-pressed="false">Photo</button><button type="button" data-view="detection" aria-pressed="true">Detection</button>
+        </div>
+      </div>
+      <figcaption><div><span class="field-label">Featured project</span><a href="projects/plant-records/">From field images to breeding records</a></div>
+        <a class="spot-play" href="projects/plant-records/#film" data-play="plant-records" aria-label="Watch From field images to breeding records"><span class="play-symbol" aria-hidden="true"></span></a>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="projects" class="projects-section" aria-labelledby="project-heading">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow ruled">Project films</p><h2 id="project-heading">Research projects</h2></div><span class="project-count" aria-live="polite" aria-atomic="true">8 projects</span></div>
+      <div class="filters" role="group" aria-label="Filter projects by research area" hidden>
+        <button type="button" data-filter="All" aria-pressed="true">All</button>
+        <button type="button" data-filter="Robotics" aria-pressed="false">Robotics</button>
+        <button type="button" data-filter="Vision" aria-pressed="false">Vision</button>
+        <button type="button" data-filter="Breeding data" aria-pressed="false">Breeding data</button>
+        <button type="button" data-filter="Soil sensing" aria-pressed="false">Soil sensing</button>
+      </div>
+      <div class="project-grid"><article class="project-card" data-topics="Robotics">
+      <a class="film-cover" href="projects/chicgrasp/#film" data-play="chicgrasp" aria-label="Watch ChicGrasp in Isaac Sim">
+        <img src="media/chicgrasp.webp" alt="" loading="lazy" width="896" height="504">
+        <span class="film-pill"><span class="play-symbol" aria-hidden="true"></span><span>0:22</span></span>
+      </a>
+      <div class="card-meta">Robot learning</div>
+      <h3><a class="card-title" href="projects/chicgrasp/">ChicGrasp in Isaac Sim</a></h3>
+      <p>Teaching a dual-jaw gripper to lift a chicken model from demonstrations in simulation.</p>
+    </article>
+<article class="project-card" data-topics="Vision">
+      <a class="film-cover" href="projects/runner-benchmark/#film" data-play="runner-benchmark" aria-label="Watch Segmenting strawberry runners">
+        <img src="media/runner-benchmark.webp" alt="" loading="lazy" width="896" height="504">
+        <span class="film-pill"><span class="play-symbol" aria-hidden="true"></span><span>0:24</span></span>
+      </a>
+      <div class="card-meta">Field phenotyping</div>
+      <h3><a class="card-title" href="projects/runner-benchmark/">Segmenting strawberry runners</a></h3>
+      <p>Comparing detector-prompted SAM with four U-Nets on thin stems in ground and drone imagery.</p>
+    </article>
+<article class="project-card" data-topics="Vision">
+      <a class="film-cover" href="projects/grape-volume/#film" data-play="grape-volume" aria-label="Watch Grape volume from phone images">
+        <img src="media/grape-volume.webp" alt="" loading="lazy" width="896" height="504">
+        <span class="film-pill"><span class="play-symbol" aria-hidden="true"></span><span>0:32</span></span>
+      </a>
+      <div class="card-meta">3D reconstruction</div>
+      <h3><a class="card-title" href="projects/grape-volume/">Grape volume from phone images</a></h3>
+      <p>Reconstructing a grape cluster in 3D and checking its estimated volume by water displacement.</p>
+    </article>
+<article class="project-card" data-topics="Vision|Breeding data">
+      <a class="film-cover" href="projects/plant-records/#film" data-play="plant-records" aria-label="Watch From field images to breeding records">
+        <img src="media/plant-records.webp" alt="" loading="lazy" width="896" height="504">
+        <span class="film-pill"><span class="play-symbol" aria-hidden="true"></span><span>0:32</span></span>
+      </a>
+      <div class="card-meta">Plant phenotyping</div>
+      <h3><a class="card-title" href="projects/plant-records/">From field images to breeding records</a></h3>
+      <p>Turning photographs of strawberry plants into runner counts that can be stored and retrieved in Breedbase.</p>
+    </article>
+<article class="project-card" data-topics="Vision">
+      <a class="film-cover" href="projects/runner-labels/#film" data-play="runner-labels" aria-label="Watch How many masks need a human?">
+        <img src="media/runner-labels.webp" alt="" loading="lazy" width="896" height="504">
+        <span class="film-pill"><span class="play-symbol" aria-hidden="true"></span><span>0:32</span></span>
+      </a>
+      <div class="card-meta">Annotation study</div>
+      <h3><a class="card-title" href="projects/runner-labels/">How many masks need a human?</a></h3>
+      <p>Measuring what changes when SAM supplies part of the mask labels used to train a runner detector.</p>
+    </article>
+<article class="project-card" data-topics="Breeding data">
+      <a class="film-cover" href="projects/breeding-assistant/#film" data-play="breeding-assistant" aria-label="Watch BreedAPI Chat Agent">
+        <img src="media/breeding-assistant.webp" alt="" loading="lazy" width="896" height="504">
+        <span class="film-pill"><span class="play-symbol" aria-hidden="true"></span><span>0:25</span></span>
+      </a>
+      <div class="card-meta">Breeding informatics</div>
+      <h3><a class="card-title" href="projects/breeding-assistant/">BreedAPI Chat Agent</a></h3>
+      <p>A conversational assistant for exploring sweetpotato breeding data and reviewing the evidence behind an answer.</p>
+    </article>
+<article class="project-card" data-topics="Soil sensing">
+      <a class="film-cover" href="projects/soil-fusion/#film" data-play="soil-fusion" aria-label="Watch Sensor fusion for soil nutrients">
+        <img src="media/soil-fusion.webp" alt="" loading="lazy" width="896" height="504">
+        <span class="film-pill"><span class="play-symbol" aria-hidden="true"></span><span>0:24</span></span>
+      </a>
+      <div class="card-meta">Soil spectroscopy</div>
+      <h3><a class="card-title" href="projects/soil-fusion/">Sensor fusion for soil nutrients</a></h3>
+      <p>Testing five ways to combine visible, infrared, and X-ray spectra to predict five soil nutrients.</p>
+    </article>
+<article class="project-card" data-topics="Vision">
+      <a class="film-cover" href="projects/road-scenes/#film" data-play="road-scenes" aria-label="Watch Segmenting road scenes">
+        <img src="media/road-scenes.webp" alt="" loading="lazy" width="896" height="504">
+        <span class="film-pill"><span class="play-symbol" aria-hidden="true"></span><span>0:24</span></span>
+      </a>
+      <div class="card-meta">Scene understanding</div>
+      <h3><a class="card-title" href="projects/road-scenes/">Segmenting road scenes</a></h3>
+      <p>A graduate capstone comparing DeepLabV3+ encoders for pixel-level recognition in street imagery.</p>
+    </article></div>
+    </div>
+  </section>
+  <section id="writing" class="writing wrap" aria-labelledby="writing-heading">
+    <div><p class="eyebrow ruled">Research record</p><h2 id="writing-heading">Thesis <em>&amp; talks</em></h2><p class="section-lead">My graduate work examined how combining spectral measurements changes what we can learn about soil.</p><a class="text-link" href="cv/">Academic CV</a></div>
+    <ol class="writing-list"><li>
+      <div class="work-date">2023</div>
+      <div><p class="small-label">Master’s thesis</p><h3><a href="https://digitalcommons.unl.edu/biosysengdiss/139/">Spectroscopic Sensor Data Fusion to Improve the Prediction of Soil Nutrient Contents</a></h3><p class="venue">University of Nebraska–Lincoln</p></div>
+    </li>
+<li>
+      <div class="work-date">2022</div>
+      <div><p class="small-label">Oral presentation</p><h3><a href="https://asabe.org/portals/0/events/2022%20aim/22aim%20technical%20presentation%20program%208.8.22.pdf#page=14">Synergistic Use of Vis-NIR, MIR, and XRF Spectroscopy for the Determination of Nutrients in the Soil</a></h3><p class="venue">ASABE Annual International Meeting · Houston, Texas</p></div>
+    </li>
+<li>
+      <div class="work-date">2021</div>
+      <div><p class="small-label">Oral presentation</p><h3><a href="https://scisoc.confex.com/scisoc/2021am/meetingapp.cgi/Paper/138879">Synergistic Determination of Soil Properties</a></h3><p class="venue">ASA, CSSA, and SSSA International Annual Meeting · Virtual Soil Chemistry session</p></div>
+    </li></ol>
+  </section>
+  <section id="contact" class="contact" aria-labelledby="contact-heading"><div class="wrap contact-inner">
+    <div><p class="eyebrow ruled">Contact</p><h2 id="contact-heading">Get in touch</h2><p>I welcome conversations about PhD research in agricultural computer vision, sensing, and robotics.</p></div>
+    <a class="button light" href="https://www.linkedin.com/in/bidhan-ghimire">Connect on LinkedIn</a>
+  </div></section>
+</main>
+<dialog class="film-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-header"><h2 id="dialog-title">Project film</h2><button class="close-film" type="button" aria-label="Close video"><span aria-hidden="true">×</span></button></div>
+  <video controls playsinline preload="none" aria-labelledby="dialog-title"></video>
+  <div class="dialog-footer"><a class="text-link" data-project-link href="#projects">Project details &amp; transcript</a><a class="direct-film" href="#projects">Open video file</a></div>
+</dialog>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="footer-name" href="./">Bidhan Ghimire</a>
+      <div><a href="https://github.com/Bidhan-ghimire">GitHub</a><a href="https://www.linkedin.com/in/bidhan-ghimire">LinkedIn</a></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.417
+A diffusion policy learns the approach from scripted demonstrations in Isaac Sim.
+
+00:00:06.417 --> 00:00:13.625
+The wrist camera shows how the two jaws close around the chicken model.
+
+00:00:13.625 --> 00:00:22.042
+With temporary attachment, 18 of 30 trials succeeded across 10 held-out positions.

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>ChicGrasp in Isaac Sim | Bidhan Ghimire</title>
+  <meta name="description" content="Teaching a dual-jaw gripper to lift a chicken model from demonstrations in simulation.">
+  <link rel="canonical" href="https://bidhan-ghimire.github.io/projects/chicgrasp/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ChicGrasp in Isaac Sim | Bidhan Ghimire">
+  <meta property="og:description" content="Teaching a dual-jaw gripper to lift a chicken model from demonstrations in simulation.">
+  <meta property="og:url" content="https://bidhan-ghimire.github.io/projects/chicgrasp/">
+  <meta property="og:image" content="https://bidhan-ghimire.github.io/media/chicgrasp.webp">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../" aria-label="Bidhan Ghimire, home"><span class="monogram" aria-hidden="true">bg</span><span>Bidhan Ghimire</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#writing">Writing</a>
+      <a href="../../cv/">CV</a>
+      <a class="nav-contact" href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap project-page">
+      <a class="back-link" href="../../#projects">All research projects</a>
+      <div class="detail-heading"><p class="eyebrow ruled">Robot learning <span> / </span> Simulation replication</p><h1>ChicGrasp in Isaac Sim</h1><p class="detail-intro">Teaching a dual-jaw gripper to lift a chicken model from demonstrations in simulation.</p></div>
+      <div class="project-layout">
+        <div class="film-block" id="film"><video controls playsinline preload="none" poster="../../media/chicgrasp.webp" width="1024" height="576" aria-label="ChicGrasp in Isaac Sim project film" aria-description="The simulated gripper approaches a chicken model on a red platform in Isaac Sim.">
+          <source src="../../media/chicgrasp.mp4" type="video/mp4"><track kind="captions" src="../../media/chicgrasp.vtt" srclang="en" label="English">
+          <a href="../../media/chicgrasp.mp4">Open project film</a>
+        </video><div class="film-foot"><span>Project film · 0:22 · Silent, captioned</span><a href="../../media/chicgrasp.mp4">Open video file</a></div>
+        <details class="transcript" id="transcript"><summary>Film transcript</summary><ol><li><span>0:00</span><div><strong>Approach</strong><p>A diffusion policy learns the approach from scripted demonstrations in Isaac Sim.</p></div></li>
+<li><span>0:06</span><div><strong>Close and lift</strong><p>The wrist camera shows how the two jaws close around the chicken model.</p></div></li>
+<li><span>0:13</span><div><strong>Held-out positions</strong><p>With temporary attachment, 18 of 30 trials succeeded across 10 held-out positions.</p></div></li></ol></details>
+        </div>
+        <aside class="project-resources"><p class="small-label">Project resources</p><a class="resource-main" href="https://github.com/Bidhan-ghimire/chicgrasp_isaacsim">Code &amp; recordings</a>
+<a href="https://github.com/Bidhan-ghimire/chicgrasp_isaacsim/blob/main/results/HC_18_OF_30.json">Evaluation results</a>
+<a href="https://doi.org/10.1002/adrr.202500149">Original ChicGrasp paper</a></aside>
+      </div>
+      <section class="findings"><div class="metric"><span>18 of 30</span><p>successful simulated trials</p></div><div><h2>Research question</h2><p class="question">Can a policy learned from scripted grasps lift a chicken model from positions it has never seen?</p><h2>Approach</h2><p>I built a partial replication of the ChicGrasp workflow in NVIDIA Isaac Sim and Isaac Lab. I recorded scripted demonstrations, trained a diffusion policy, and tested it at ten held-out positions. Two fixed cameras supplied observations and a third camera recorded the gripper’s view.</p><h2>Results</h2><p>The policy succeeded in 18 of 30 trials across ten held-out positions and three seeded rounds. The evaluation used a temporary attachment during the grasp. Physical gripping performance remains an open question.</p></div></section>
+      <aside class="credits"><h2>Credits</h2><p>Simulation and chicken model by Bidhan Ghimire. Gripper CAD by Amirreza Davar and colleagues. UR10e and scene assets from NVIDIA Isaac Sim.</p></aside>
+    </main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="footer-name" href="../../">Bidhan Ghimire</a>
+      <div><a href="https://github.com/Bidhan-ghimire">GitHub</a><a href="https://www.linkedin.com/in/bidhan-ghimire">LinkedIn</a></div></div></footer>
+</body>
+</html>

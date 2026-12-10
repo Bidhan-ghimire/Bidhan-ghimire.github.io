@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>Segmenting strawberry runners | Bidhan Ghimire</title>
+  <meta name="description" content="Comparing detector-prompted SAM with four U-Nets on thin stems in ground and drone imagery.">
+  <link rel="canonical" href="https://bidhan-ghimire.github.io/projects/runner-benchmark/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Segmenting strawberry runners | Bidhan Ghimire">
+  <meta property="og:description" content="Comparing detector-prompted SAM with four U-Nets on thin stems in ground and drone imagery.">
+  <meta property="og:url" content="https://bidhan-ghimire.github.io/projects/runner-benchmark/">
+  <meta property="og:image" content="https://bidhan-ghimire.github.io/media/runner-benchmark.webp">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../" aria-label="Bidhan Ghimire, home"><span class="monogram" aria-hidden="true">bg</span><span>Bidhan Ghimire</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#writing">Writing</a>
+      <a href="../../cv/">CV</a>
+      <a class="nav-contact" href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap project-page">
+      <a class="back-link" href="../../#projects">All research projects</a>
+      <div class="detail-heading"><p class="eyebrow ruled">Field phenotyping <span> / </span> Model comparison</p><h1>Segmenting strawberry runners</h1><p class="detail-intro">Comparing detector-prompted SAM with four U-Nets on thin stems in ground and drone imagery.</p></div>
+      <div class="project-layout">
+        <div class="film-block" id="film"><video controls playsinline preload="none" poster="../../media/runner-benchmark.webp" width="1024" height="576" aria-label="Segmenting strawberry runners project film" aria-description="An aerial strawberry image with the YOLOv7 and SAM runner prediction highlighted in gold.">
+          <source src="../../media/runner-benchmark.mp4" type="video/mp4"><track kind="captions" src="../../media/runner-benchmark.vtt" srclang="en" label="English">
+          <a href="../../media/runner-benchmark.mp4">Open project film</a>
+        </video><div class="film-foot"><span>Project film · 0:24 · Silent, captioned</span><a href="../../media/runner-benchmark.mp4">Open video file</a></div>
+        <details class="transcript" id="transcript"><summary>Film transcript</summary><ol><li><span>0:00</span><div><strong>Identify the runner</strong><p>On 309 ground and drone image crops, I compared six ways to segment strawberry runners.</p></div></li>
+<li><span>0:08</span><div><strong>Prompt the mask</strong><p>I trained YOLO to locate runners. Each detection box prompted SAM to draw the outline of one runner.</p></div></li>
+<li><span>0:16</span><div><strong>Compare six models</strong><p>YOLOv7 + SAM scored highest in mean mask IoU, at 0.484. U-Net ResNet-50 reached 0.456 in 8.5 ms per image.</p></div></li></ol></details>
+        </div>
+        <aside class="project-resources"><p class="small-label">Project resources</p><a class="resource-main" href="https://github.com/Bidhan-ghimire/Strawberry-Runner-Segmentation-Using-YOLO-Model-and-Segment-Anything-Model-SAM">Code &amp; results</a>
+<a href="https://doi.org/10.5061/dryad.bzkh189nw">Field dataset</a>
+<a href="https://www.mdpi.com/2072-4292/16/23/4346">Cotton-boll study</a></aside>
+      </div>
+      <section class="findings"><div class="metric"><span>0.484</span><p>mean mask IoU for YOLOv7 + SAM</p></div><div><h2>Research question</h2><p class="question">Which models can trace a strawberry runner when it is only a few pixels wide?</p><h2>Approach</h2><p>I adapted a YOLO and Segment Anything workflow from cotton-boll research to strawberry runners. I compared two detector-prompted SAM pipelines with four U-Net variants on ground imagery and drone images captured at heights of 5 and 10 metres.</p><h2>Results</h2><p>YOLOv7 with SAM had the highest mean intersection over union across three runs on 309 validation crops. U-Net with a ResNet-50 encoder reached 0.456 and ran at 8.5 ms per image, compared with 104 ms for YOLOv7 with SAM in this benchmark.</p></div></section>
+      <aside class="credits"><h2>Credits</h2><p>Field imagery and annotations by Zhou et al. (2025), Dryad, CC0. Comparisons and model outputs by Bidhan Ghimire. The two-stage approach draws on Reddy et al. (2024).</p></aside>
+    </main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="footer-name" href="../../">Bidhan Ghimire</a>
+      <div><a href="https://github.com/Bidhan-ghimire">GitHub</a><a href="https://www.linkedin.com/in/bidhan-ghimire">LinkedIn</a></div></div></footer>
+</body>
+</html>

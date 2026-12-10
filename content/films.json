@@ -1,0 +1,212 @@
+{
+  "chicgrasp": {
+    "duration": 22.042,
+    "posterAlt": "The simulated gripper approaches a chicken model on a red platform in Isaac Sim.",
+    "scenes": [
+      {
+        "start": 0.0,
+        "end": 6.417,
+        "label": "Approach",
+        "caption": "A diffusion policy learns the approach from scripted demonstrations in Isaac Sim."
+      },
+      {
+        "start": 6.417,
+        "end": 13.625,
+        "label": "Close and lift",
+        "caption": "The wrist camera shows how the two jaws close around the chicken model."
+      },
+      {
+        "start": 13.625,
+        "end": 22.042,
+        "label": "Held-out positions",
+        "caption": "With temporary attachment, 18 of 30 trials succeeded across 10 held-out positions."
+      }
+    ]
+  },
+  "runner-benchmark": {
+    "duration": 24.0,
+    "posterAlt": "An aerial strawberry image with the YOLOv7 and SAM runner prediction highlighted in gold.",
+    "scenes": [
+      {
+        "start": 0.0,
+        "end": 8.0,
+        "label": "Identify the runner",
+        "caption": "On 309 ground and drone image crops, I compared six ways to segment strawberry runners."
+      },
+      {
+        "start": 8.0,
+        "end": 16.0,
+        "label": "Prompt the mask",
+        "caption": "I trained YOLO to locate runners. Each detection box prompted SAM to draw the outline of one runner."
+      },
+      {
+        "start": 16.0,
+        "end": 24.0,
+        "label": "Compare six models",
+        "caption": "YOLOv7 + SAM scored highest in mean mask IoU, at 0.484. U-Net ResNet-50 reached 0.456 in 8.5 ms per image."
+      }
+    ]
+  },
+  "plant-records": {
+    "duration": 32.0,
+    "posterAlt": "A strawberry plant with two runner detections outlined in blue.",
+    "scenes": [
+      {
+        "start": 0.0,
+        "end": 8.0,
+        "label": "Start with a plant image",
+        "caption": "I used 40 ground photographs to demonstrate how a runner count can stay linked to a specific plant."
+      },
+      {
+        "start": 8.0,
+        "end": 16.0,
+        "label": "Count visible runners",
+        "caption": "The model predicted two runners in ground image 3. Each detected runner adds one to the plant count."
+      },
+      {
+        "start": 16.0,
+        "end": 24.0,
+        "label": "Map the observation",
+        "caption": "I linked each count to a trait, method and scale, then used BrAPI to send it to a local Breedbase record."
+      },
+      {
+        "start": 24.0,
+        "end": 32.0,
+        "label": "Read the records back",
+        "caption": "All 40 records matched after retrieval. The check confirmed each plant ID, predicted count and source image."
+      }
+    ]
+  },
+  "grape-volume": {
+    "duration": 32.0,
+    "posterAlt": "A phone photograph of a grape cluster beside the reconstructed surface used to estimate its volume.",
+    "scenes": [
+      {
+        "start": 0.0,
+        "end": 8.0,
+        "label": "Photograph the cluster",
+        "caption": "I photographed a table-grape cluster from several angles and used YOLO to isolate it."
+      },
+      {
+        "start": 8.0,
+        "end": 16.0,
+        "label": "Reconstruct the surface",
+        "caption": "Matching details across camera views let me reconstruct the cluster as a 3D point cloud."
+      },
+      {
+        "start": 16.0,
+        "end": 24.0,
+        "label": "Fit and scale the mesh",
+        "caption": "I removed stray points, fitted a watertight mesh and used a visible 14 cm scale to measure volume."
+      },
+      {
+        "start": 24.0,
+        "end": 32.0,
+        "label": "Check against water displacement",
+        "caption": "For this cluster, the mesh gave 374 cm³. Water displacement gave 444 cm³, a 15.8% difference."
+      }
+    ]
+  },
+  "runner-labels": {
+    "duration": 32.0,
+    "posterAlt": "Ground and drone views of strawberry plants from the label-budget experiment.",
+    "scenes": [
+      {
+        "start": 0.0,
+        "end": 8.0,
+        "label": "Image the plant",
+        "caption": "I used 1,358 crops from ground and drone imagery to study how much hand labeling segmentation needs."
+      },
+      {
+        "start": 8.0,
+        "end": 16.0,
+        "label": "Replace selected training labels",
+        "caption": "Each run used the same 1,086 training crops. SAM drew masks on 0%, 25%, 50% or 80% of them."
+      },
+      {
+        "start": 16.0,
+        "end": 24.0,
+        "label": "Inspect the predictions",
+        "caption": "The example masks show where predictions follow human outlines and where they include background."
+      },
+      {
+        "start": 24.0,
+        "end": 32.0,
+        "label": "Measure the trade-off",
+        "caption": "Across three runs, mean validation mask mAP50 fell from 0.709 with all human labels to 0.503 with 80% SAM."
+      }
+    ]
+  },
+  "breeding-assistant": {
+    "duration": 24.917,
+    "posterAlt": "One mark per benchmark question. Four colors indicate the four reported answer outcomes.",
+    "scenes": [
+      {
+        "start": 0.0,
+        "end": 8.917,
+        "label": "Ask a question",
+        "caption": "The public demo accepts questions about studies and traits recorded in SweetPotatoBase."
+      },
+      {
+        "start": 8.917,
+        "end": 16.917,
+        "label": "Review the request",
+        "caption": "The assistant shows the database and retrieval scope before asking for approval."
+      },
+      {
+        "start": 16.917,
+        "end": 24.917,
+        "label": "Test the answers",
+        "caption": "An October 2026 benchmark graded 164 single-statistic questions. The assistant returned 82 correct numbers."
+      }
+    ]
+  },
+  "soil-fusion": {
+    "duration": 24.0,
+    "posterAlt": "Two steps in preparing a soil sample for X-ray fluorescence spectroscopy.",
+    "scenes": [
+      {
+        "start": 0.0,
+        "end": 8.0,
+        "label": "Soil preparation",
+        "caption": "I scanned soil samples to build models for five nutrients, including nitrogen and phosphorus."
+      },
+      {
+        "start": 8.0,
+        "end": 16.0,
+        "label": "Measure the spectra",
+        "caption": "Visible and near-infrared, mid-infrared and X-ray instruments captured complementary signals."
+      },
+      {
+        "start": 16.0,
+        "end": 24.0,
+        "label": "Compare five methods",
+        "caption": "Three methods improved R² for four nutrients. None significantly improved phosphorus R²."
+      }
+    ]
+  },
+  "road-scenes": {
+    "duration": 24.0,
+    "posterAlt": "The team's predicted road, sidewalk, buildings and sky in a held-out CamVid scene.",
+    "scenes": [
+      {
+        "start": 0.0,
+        "end": 8.0,
+        "label": "Per-pixel classification",
+        "caption": "Our UNL team trained DeepLabV3+ to label each pixel. This is a prediction on a held-out CamVid image."
+      },
+      {
+        "start": 8.0,
+        "end": 16.0,
+        "label": "Evaluate resolution",
+        "caption": "On CamVid, mean IoU rose from 0.644 at 256 × 256 pixels to 0.693 at 512 × 512."
+      },
+      {
+        "start": 16.0,
+        "end": 24.0,
+        "label": "Inspect errors",
+        "caption": "The 256-pixel model recovered 97% of road pixels and 14% of column or pole pixels."
+      }
+    ]
+  }
+}

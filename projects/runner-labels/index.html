@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>How many masks need a human? | Bidhan Ghimire</title>
+  <meta name="description" content="Measuring what changes when SAM supplies part of the mask labels used to train a runner detector.">
+  <link rel="canonical" href="https://bidhan-ghimire.github.io/projects/runner-labels/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How many masks need a human? | Bidhan Ghimire">
+  <meta property="og:description" content="Measuring what changes when SAM supplies part of the mask labels used to train a runner detector.">
+  <meta property="og:url" content="https://bidhan-ghimire.github.io/projects/runner-labels/">
+  <meta property="og:image" content="https://bidhan-ghimire.github.io/media/runner-labels.webp">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../" aria-label="Bidhan Ghimire, home"><span class="monogram" aria-hidden="true">bg</span><span>Bidhan Ghimire</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#writing">Writing</a>
+      <a href="../../cv/">CV</a>
+      <a class="nav-contact" href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap project-page">
+      <a class="back-link" href="../../#projects">All research projects</a>
+      <div class="detail-heading"><p class="eyebrow ruled">Annotation study <span> / </span> Label-budget experiment</p><h1>How many masks need a human?</h1><p class="detail-intro">Measuring what changes when SAM supplies part of the mask labels used to train a runner detector.</p></div>
+      <div class="project-layout">
+        <div class="film-block" id="film"><video controls playsinline preload="none" poster="../../media/runner-labels.webp" width="1024" height="576" aria-label="How many masks need a human? project film" aria-description="Ground and drone views of strawberry plants from the label-budget experiment.">
+          <source src="../../media/runner-labels.mp4" type="video/mp4"><track kind="captions" src="../../media/runner-labels.vtt" srclang="en" label="English">
+          <a href="../../media/runner-labels.mp4">Open project film</a>
+        </video><div class="film-foot"><span>Project film · 0:32 · Silent, captioned</span><a href="../../media/runner-labels.mp4">Open video file</a></div>
+        <details class="transcript" id="transcript"><summary>Film transcript</summary><ol><li><span>0:00</span><div><strong>Image the plant</strong><p>I used 1,358 crops from ground and drone imagery to study how much hand labeling segmentation needs.</p></div></li>
+<li><span>0:08</span><div><strong>Replace selected training labels</strong><p>Each run used the same 1,086 training crops. SAM drew masks on 0%, 25%, 50% or 80% of them.</p></div></li>
+<li><span>0:16</span><div><strong>Inspect the predictions</strong><p>The example masks show where predictions follow human outlines and where they include background.</p></div></li>
+<li><span>0:24</span><div><strong>Measure the trade-off</strong><p>Across three runs, mean validation mask mAP50 fell from 0.709 with all human labels to 0.503 with 80% SAM.</p></div></li></ol></details>
+        </div>
+        <aside class="project-resources"><p class="small-label">Project resources</p><a class="resource-main" href="https://github.com/Bidhan-ghimire/strawberry-runner-repro/tree/detail-sam-study">Code &amp; validation figures</a>
+<a href="https://doi.org/10.5061/dryad.bzkh189nw">Field dataset</a></aside>
+      </div>
+      <section class="findings"><div class="metric"><span>0.709</span><p>mean mask mAP50 with all-human labels</p></div><div><h2>Research question</h2><p class="question">How much segmentation accuracy is retained when only some training images receive hand-drawn masks?</p><h2>Approach</h2><p>I varied the share of images labeled with SAM, trained YOLO11x segmentation models, and evaluated each configuration on the same set of 272 validation crops. The experiment included ground and aerial views and used three seeds.</p><h2>Results</h2><p>Using SAM labels on half the training images gave a mean mask mAP50 of 0.590. At 80% SAM labels it fell to 0.503. The label budget counted training images that received hand-drawn masks.</p></div></section>
+      <aside class="credits"><h2>Credits</h2><p>Field imagery and original annotations by Zhou et al. (2025), Dryad, CC0. Label-budget experiments and figures by Bidhan Ghimire.</p></aside>
+    </main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="footer-name" href="../../">Bidhan Ghimire</a>
+      <div><a href="https://github.com/Bidhan-ghimire">GitHub</a><a href="https://www.linkedin.com/in/bidhan-ghimire">LinkedIn</a></div></div></footer>
+</body>
+</html>
