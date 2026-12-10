@@ -131,7 +131,7 @@ ${footer(prefix)}
     ${writingList()}
   </section>
   <section id="contact" class="contact" aria-labelledby="contact-heading"><div class="wrap contact-inner">
-    <div><p class="eyebrow ruled">Contact</p><h2 id="contact-heading">Get in touch</h2><p>I welcome conversations about PhD research in agricultural computer vision, sensing, and robotics.</p></div>
+    <div><p class="eyebrow ruled">Contact</p><h2 id="contact-heading">Get in touch</h2><p>I welcome conversations agricultural computer vision and robotics.</p></div>
     <a class="button light" href="${linkedin}">Connect on LinkedIn</a>
   </div></section>
 </main>
