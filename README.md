@@ -15,6 +15,6 @@ The interface is in `assets/site.css` and `assets/site.js`. The CV, talks, and s
 
 ## Credits
 
-The featured strawberry photograph comes from Zhou et al.’s CC0 field dataset. Detection overlays are from Bidhan Ghimire’s plant-records project. Each project page credits its source imagery and collaborators. [Dataset](https://doi.org/10.5061/dryad.bzkh189nw) · [Original detection figure](https://github.com/Bidhan-ghimire/plant-images-to-breeding-records/blob/main/docs/readme/runner-detection-image-6.png)
+The featured grape photographs, 3D mesh, and water-displacement measurement are from Bidhan Ghimire’s grape-volume replication. Each project page credits its source imagery and collaborators. [Grape-volume figures](https://github.com/Bidhan-ghimire/berry-volume-replication/tree/main/reports/figures)
 
 Instrument Serif and DM Sans are distributed under the SIL Open Font License. Both license notices are included in `assets/fonts/`.

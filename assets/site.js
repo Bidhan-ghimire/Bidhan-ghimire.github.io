@@ -18,24 +18,19 @@ function initializePortfolio() {
     });
     filterBar.hidden = false;
   }
-  const fieldOptions = document.querySelector(".field-options");
-  if (fieldOptions) {
-    const photo = document.getElementById("field-photo");
-    const views = {
-      photo: ["assets/field-image.webp", "Ground image 6 shows the strawberry plant before detection."],
-      detection: ["assets/field-detection.webp", "A strawberry plant in ground image 6 with three runners outlined by the detector."]
-    };
-    fieldOptions.addEventListener("click", event => {
-      const selected = event.target.closest("button[data-view]");
+  const featuredOptions = document.querySelector(".featured-options");
+  if (featuredOptions) {
+    const photo = document.getElementById("featured-image");
+    featuredOptions.addEventListener("click", event => {
+      const selected = event.target.closest("button[data-src]");
       if (!selected) return;
-      const [src, alt] = views[selected.dataset.view];
-      photo.src = src;
-      photo.alt = alt;
-      for (const button of fieldOptions.querySelectorAll("button")) {
+      photo.src = selected.dataset.src;
+      photo.alt = selected.dataset.alt;
+      for (const button of featuredOptions.querySelectorAll("button")) {
         button.setAttribute("aria-pressed", String(button === selected));
       }
     });
-    fieldOptions.hidden = false;
+    featuredOptions.hidden = false;
   }
   const printButton = document.querySelector(".print-cv");
   if (printButton) {

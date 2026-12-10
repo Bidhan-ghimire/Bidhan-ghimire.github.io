@@ -90,6 +90,10 @@ ${footer(prefix)}
       <div><p class="small-label">${work.kind}</p><h3>${work.link?`<a href="${esc(work.link)}">${esc(work.title)}</a>`:esc(work.title)}</h3><p class="venue">${esc(work.venue)}</p></div>
     </li>`).join("\n")}</ol>`;
   }
+  const featured = projects.find(project => project.slug === "grape-volume");
+  const featuredFilm = films[featured.slug];
+  const featuredPoster = `media/${featured.slug}.webp`;
+  const featuredPage = `projects/${featured.slug}/`;
   const home = `<main id="main">
   <section class="hero wrap" aria-labelledby="intro">
     <div class="hero-copy">
@@ -101,14 +105,15 @@ ${footer(prefix)}
     </div>
     <figure class="field-view">
       <div class="field-frame">
-        <img id="field-photo" src="assets/field-detection.webp" alt="A strawberry plant in ground image 6 with three runners outlined by the detector." width="478" height="381" fetchpriority="high">
-        <span class="field-id">Ground image 06</span>
-        <div class="field-options" role="group" aria-label="Field image display" hidden>
-          <button type="button" data-view="photo" aria-pressed="false">Photo</button><button type="button" data-view="detection" aria-pressed="true">Detection</button>
+        <img id="featured-image" src="${featuredPoster}" alt="${esc(featuredFilm.posterAlt)}" width="896" height="504" fetchpriority="high">
+        <div class="featured-options" role="group" aria-label="Grape volume study images" hidden>
+          <button type="button" data-src="${featuredPoster}" data-alt="${esc(featuredFilm.posterAlt)}" aria-pressed="true">Reconstruction</button>
+          <button type="button" data-src="assets/grape-water-test.webp" data-alt="Water is measured by hand and the grape cluster sits submerged in a graduated pitcher." aria-pressed="false">Water test</button>
         </div>
       </div>
-      <figcaption><div><span class="field-label">Featured project</span><a href="projects/plant-records/">From field images to breeding records</a></div>
-        <a class="spot-play" href="projects/plant-records/#film" data-play="plant-records" aria-label="Watch From field images to breeding records">${play}</a>
+      <figcaption><div><span class="field-label">Featured project</span><a href="${featuredPage}">${esc(featured.title)}</a>
+        <p>The 3D model estimated 374 cm³ for one cluster. Water displacement measured 444 cm³.</p></div>
+        <a class="spot-play" href="${featuredPage}#film" data-play="${featured.slug}" aria-label="Play ${esc(featured.title)} project film">${play}<span>${formatDuration(featuredFilm.duration)}</span></a>
       </figcaption>
     </figure>
   </section>
@@ -135,7 +140,7 @@ ${footer(prefix)}
   <video controls playsinline preload="none" aria-labelledby="dialog-title"></video>
   <div class="dialog-footer"><a class="text-link" data-project-link href="#projects">Project details &amp; transcript</a><a class="direct-film" href="#projects">Open video file</a></div>
 </dialog>`;
-  await save("index.html",layout({prefix:"./",path:"/",title:"Bidhan Ghimire | Agricultural engineering research",description:"Research portfolio of Bidhan Ghimire. Explore project films, code, and results in agricultural computer vision, robot learning, breeding data, and soil sensing.",body:home}));
+  await save("index.html",layout({prefix:"./",path:"/",title:"Bidhan Ghimire | Agricultural engineering research",description:"Research portfolio of Bidhan Ghimire. Explore project films, code, and results in agricultural computer vision, robot learning, breeding data, and soil sensing.",body:home,socialImage:featuredPoster}));
   const cv = `<main id="main" class="wrap cv-page">
   <div class="cv-intro"><p class="eyebrow ruled">Curriculum vitae</p><h1>Bidhan <em>Ghimire</em></h1><p>Agricultural computer vision, robotics, and sensor fusion</p>
     <div class="cv-links"><a href="${github}">GitHub</a><a href="${linkedin}">LinkedIn</a><button type="button" class="text-link print-cv" hidden>Print CV</button></div>
