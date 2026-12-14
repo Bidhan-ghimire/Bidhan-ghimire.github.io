@@ -1,5 +1,43 @@
 [
   {
+    "slug": "cotton-boll-detection",
+    "title": "Beyond Contrastive Learning: Hybrid Self-Supervised Pretraining for Cotton Boll Detection",
+    "label": "Self-supervised learning",
+    "topics": [
+      "Vision"
+    ],
+    "type": "Method comparison",
+    "summary": "I used three camera views of cotton plants to improve boll detection with just 116 labeled training images.",
+    "question": "Does reconstructing hidden image patches improve cotton boll detection beyond what a model learns by matching camera views alone?",
+    "method": "I pretrained four models on 257,151 unlabeled images from three synchronized cameras. The baseline learned to match views of the same plants. The hybrid models also reconstructed hidden patches in one view. I varied how much of the image was hidden and whether both tasks used that masked view. I then froze each pretrained backbone and trained a YOLOv8l detector on the same 116 images containing 7,287 labeled bolls.",
+    "value": "68.90%",
+    "metric": "AP50 on 174 validation images with the shared 50% mask",
+    "result": "The contrastive baseline reached 67.13% AP50. At 50% masking, using a separate copy for reconstruction raised AP50 to 68.56%. Sharing the masked view between tasks raised it to 68.90%, a gain of 1.77 percentage points over the baseline. At 30% masking, the shared view reached 67.75%. I used the same 174 images to select and score each detector’s best checkpoint. Testing on new fields would show whether those gains carry over.",
+    "credit": "Hybrid implementation, experiments, and visualization by Bidhan Ghimire. I adapted the code and used the MARS images released by Petti et al. (2026). The labeled field images and cotton boll annotations are from Tan (2025).",
+    "links": [
+      [
+        "Code and results",
+        "https://github.com/Bidhan-ghimire/hybrid-self-supervised-pretraining"
+      ],
+      [
+        "Reproducibility guide",
+        "https://github.com/Bidhan-ghimire/hybrid-self-supervised-pretraining/blob/main/reproducibility/README.md"
+      ],
+      [
+        "Study by Petti et al.",
+        "https://doi.org/10.1016/j.plaphe.2026.100193"
+      ],
+      [
+        "MARS camera images",
+        "https://zenodo.org/records/18164649"
+      ],
+      [
+        "Tan’s labeled images",
+        "https://doi.org/10.6084/m9.figshare.28635905.v1"
+      ]
+    ]
+  },
+  {
     "slug": "grape-volume",
     "title": "Grape volume from phone images",
     "label": "3D reconstruction",

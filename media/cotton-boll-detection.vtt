@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.500
+Just 116 training images contained 7,287 hand-labeled cotton bolls.
+
+00:00:04.500 --> 00:00:10.000
+I used three synchronized views to teach the model to recognize the same plants from different angles.
+
+00:00:10.000 --> 00:00:14.500
+The model also learned to reconstruct the hidden half of one camera view.
+
+00:00:14.500 --> 00:00:19.000
+I froze the pretrained backbone and trained YOLOv8l. Green boxes show its predictions.
+
+00:00:19.000 --> 00:00:24.000
+Sharing the half-masked view between tasks raised validation AP50 from 67.13% to 68.90%.

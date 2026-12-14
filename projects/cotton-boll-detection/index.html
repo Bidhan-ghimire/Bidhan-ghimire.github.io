@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>Beyond Contrastive Learning: Hybrid Self-Supervised Pretraining for Cotton Boll Detection | Bidhan Ghimire</title>
+  <meta name="description" content="I used three camera views of cotton plants to improve boll detection with just 116 labeled training images.">
+  <link rel="canonical" href="https://bidhan-ghimire.github.io/projects/cotton-boll-detection/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Beyond Contrastive Learning: Hybrid Self-Supervised Pretraining for Cotton Boll Detection | Bidhan Ghimire">
+  <meta property="og:description" content="I used three camera views of cotton plants to improve boll detection with just 116 labeled training images.">
+  <meta property="og:url" content="https://bidhan-ghimire.github.io/projects/cotton-boll-detection/">
+  <meta property="og:image" content="https://bidhan-ghimire.github.io/media/cotton-boll-detection.webp">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../" aria-label="Bidhan Ghimire, home"><span class="monogram" aria-hidden="true">bg</span><span>Bidhan Ghimire</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#writing">Writing</a>
+      <a href="../../cv/">CV</a>
+      <a class="nav-contact" href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap project-page">
+      <a class="back-link" href="../../#projects">All research projects</a>
+      <div class="detail-heading"><p class="eyebrow ruled">Self-supervised learning <span> / </span> Method comparison</p><h1>Beyond Contrastive Learning: Hybrid Self-Supervised Pretraining for Cotton Boll Detection</h1><p class="detail-intro">I used three camera views of cotton plants to improve boll detection with just 116 labeled training images.</p></div>
+      <div class="project-layout">
+        <div class="film-block" id="film"><video controls playsinline preload="none" poster="../../media/cotton-boll-detection.webp" width="1024" height="576" aria-label="Beyond Contrastive Learning: Hybrid Self-Supervised Pretraining for Cotton Boll Detection project film" aria-description="Green boxes outline white cotton bolls detected among dry stems in a field image.">
+          <source src="../../media/cotton-boll-detection.mp4" type="video/mp4"><track kind="captions" src="../../media/cotton-boll-detection.vtt" srclang="en" label="English">
+          <a href="../../media/cotton-boll-detection.mp4">Open project film</a>
+        </video><div class="film-foot"><span>Project film · 0:24 · Silent, captioned</span><a href="../../media/cotton-boll-detection.mp4">Open video file</a></div>
+        <details class="transcript" id="transcript"><summary>Film transcript</summary><ol><li><span>0:00</span><div><strong>The labeling challenge</strong><p>Just 116 training images contained 7,287 hand-labeled cotton bolls.</p></div></li>
+<li><span>0:04</span><div><strong>Match camera views</strong><p>I used three synchronized views to teach the model to recognize the same plants from different angles.</p></div></li>
+<li><span>0:10</span><div><strong>Recover hidden patches</strong><p>The model also learned to reconstruct the hidden half of one camera view.</p></div></li>
+<li><span>0:14</span><div><strong>Detect cotton bolls</strong><p>I froze the pretrained backbone and trained YOLOv8l. Green boxes show its predictions.</p></div></li>
+<li><span>0:19</span><div><strong>Compare validation scores</strong><p>Sharing the half-masked view between tasks raised validation AP50 from 67.13% to 68.90%.</p></div></li></ol></details>
+        </div>
+        <aside class="project-resources"><p class="small-label">Project resources</p><a class="resource-main" href="https://github.com/Bidhan-ghimire/hybrid-self-supervised-pretraining">Code and results</a>
+<a href="https://github.com/Bidhan-ghimire/hybrid-self-supervised-pretraining/blob/main/reproducibility/README.md">Reproducibility guide</a>
+<a href="https://doi.org/10.1016/j.plaphe.2026.100193">Study by Petti et al.</a>
+<a href="https://zenodo.org/records/18164649">MARS camera images</a>
+<a href="https://doi.org/10.6084/m9.figshare.28635905.v1">Tan’s labeled images</a></aside>
+      </div>
+      <section class="findings"><div class="metric"><span>68.90%</span><p>AP50 on 174 validation images with the shared 50% mask</p></div><div><h2>Research question</h2><p class="question">Does reconstructing hidden image patches improve cotton boll detection beyond what a model learns by matching camera views alone?</p><h2>Approach</h2><p>I pretrained four models on 257,151 unlabeled images from three synchronized cameras. The baseline learned to match views of the same plants. The hybrid models also reconstructed hidden patches in one view. I varied how much of the image was hidden and whether both tasks used that masked view. I then froze each pretrained backbone and trained a YOLOv8l detector on the same 116 images containing 7,287 labeled bolls.</p><h2>Results</h2><p>The contrastive baseline reached 67.13% AP50. At 50% masking, using a separate copy for reconstruction raised AP50 to 68.56%. Sharing the masked view between tasks raised it to 68.90%, a gain of 1.77 percentage points over the baseline. At 30% masking, the shared view reached 67.75%. I used the same 174 images to select and score each detector’s best checkpoint. Testing on new fields would show whether those gains carry over.</p></div></section>
+      <aside class="credits"><h2>Credits</h2><p>Hybrid implementation, experiments, and visualization by Bidhan Ghimire. I adapted the code and used the MARS images released by Petti et al. (2026). The labeled field images and cotton boll annotations are from Tan (2025).</p></aside>
+    </main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="footer-name" href="../../">Bidhan Ghimire</a>
+      <div><a href="https://github.com/Bidhan-ghimire">GitHub</a><a href="https://www.linkedin.com/in/bidhan-ghimire">LinkedIn</a></div></div></footer>
+</body>
+</html>

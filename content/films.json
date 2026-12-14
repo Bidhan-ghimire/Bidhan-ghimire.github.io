@@ -1,4 +1,40 @@
 {
+  "cotton-boll-detection": {
+    "duration": 24,
+    "posterAlt": "Green boxes outline white cotton bolls detected among dry stems in a field image.",
+    "scenes": [
+      {
+        "start": 0,
+        "end": 4.5,
+        "label": "The labeling challenge",
+        "caption": "Just 116 training images contained 7,287 hand-labeled cotton bolls."
+      },
+      {
+        "start": 4.5,
+        "end": 10,
+        "label": "Match camera views",
+        "caption": "I used three synchronized views to teach the model to recognize the same plants from different angles."
+      },
+      {
+        "start": 10,
+        "end": 14.5,
+        "label": "Recover hidden patches",
+        "caption": "The model also learned to reconstruct the hidden half of one camera view."
+      },
+      {
+        "start": 14.5,
+        "end": 19,
+        "label": "Detect cotton bolls",
+        "caption": "I froze the pretrained backbone and trained YOLOv8l. Green boxes show its predictions."
+      },
+      {
+        "start": 19,
+        "end": 24,
+        "label": "Compare validation scores",
+        "caption": "Sharing the half-masked view between tasks raised validation AP50 from 67.13% to 68.90%."
+      }
+    ]
+  },
   "chicgrasp": {
     "duration": 22.042,
     "posterAlt": "The simulated gripper approaches a chicken model on a red platform in Isaac Sim.",
