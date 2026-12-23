@@ -60,10 +60,10 @@
     "type": "Independent benchmark",
     "summary": "I used 15,235 ChickenAct clips to test how well seven video models recognized 15 behaviors on farms left out of training.",
     "question": "Which video models recognize chicken behavior most consistently across farms with different camera angles, lighting and flooring?",
-    "method": "I grouped the ChickenAct videos by recording site, keeping two collections from the same research pens together. I trained on three sites and tested on the fourth, rotating through all four sites. Each model saw the same 16 frames per clip. I kept the pretrained video encoders frozen and trained a linear classifier with 150, 600, 2,400 or all available labeled clips.",
+    "method": "I grouped the ChickenAct videos by recording site, keeping two collections from the same research pens together. I trained on three sites and tested on the fourth, rotating through all four sites. Each model saw the same 16 frames per clip. I kept the pretrained video encoders frozen and trained a linear classifier with 150, 600, 2,400 or all available labeled clips. For the top three models, I changed the test clips while keeping the trained classifiers fixed.",
     "value": "46.51%",
     "metric": "Mean macro-F1 for V-JEPA-L across four test sites with all training labels",
-    "result": "V-JEPA-L led at three sites and had the highest average score. VideoMAE V2-B was the most consistent across sites. Its scores ranged from 43.15% to 47.09%, and it led at site F03. Timing mattered, too. Shuffling the same 16 frames reduced V-JEPA-L’s mean macro-F1 from 46.51% to 23.75%.",
+    "result": "V-JEPA-L led at three sites and averaged 46.51% macro-F1. VideoMAE V2-B was the most consistent across sites, scoring 43.15% to 47.09%. For V-JEPA-L, shuffling frames reduced the mean to 23.75%. Removing color while keeping frame order intact gave 32.13%. In grayscale, V-JEPA 2.1-B had the highest four-site mean at 42.88%, followed by VideoMAE V2-B at 40.22%. VideoMAE V2-B still led at F03, scoring 48.76% in grayscale and 47.09% in color.",
     "cvSummary": "Tested seven video encoders on 15,235 ChickenAct clips. V-JEPA-L led on average, while VideoMAE V2-B was the most consistent across four sites.",
     "comparison": {
       "title": "Macro-F1 by test site with all training labels",
@@ -76,7 +76,7 @@
         ["F04", 49.46, 43.15]
       ]
     },
-    "credit": "Independent benchmark by Bidhan Ghimire. The film shows wing flapping at four sites using clips from ChickenAct, part of ChickenVerse by Amirivojdan et al. I slowed the clips for comparison and rearranged frames to illustrate the timing test. The adapted video and poster are shared under CC BY-NC-SA 4.0.",
+    "credit": "Independent benchmark by Bidhan Ghimire. The film shows wing flapping at four sites using clips from ChickenAct, part of ChickenVerse by Amirivojdan et al. I slowed the clips for comparison, then showed how the same footage looks with shuffled frames or in grayscale. The adapted video and poster are shared under CC BY-NC-SA 4.0.",
     "links": [
       [
         "Code and results",
@@ -85,6 +85,10 @@
       [
         "Reproducibility guide",
         "https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/README.md"
+      ],
+      [
+        "Frame order and grayscale scores",
+        "https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/results/temporal/summary.csv"
       ],
       [
         "Scores by behavior",

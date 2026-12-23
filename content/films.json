@@ -36,7 +36,7 @@
     ]
   },
   "chicken-behavior": {
-    "duration": 28,
+    "duration": 41,
     "posterAlt": "A chicken beside a feeder with its wings folded and then spread, in two frames from a ChickenAct video.",
     "scenes": [
       {
@@ -68,6 +68,18 @@
         "end": 28,
         "label": "Change the order",
         "caption": "Shuffling frames cut mean macro-F1 from 46.51% to 23.75%."
+      },
+      {
+        "start": 28,
+        "end": 34,
+        "label": "Remove color, keep the frame order",
+        "caption": "V-JEPA-L fell from 46.51% in color to 32.13% in grayscale."
+      },
+      {
+        "start": 34,
+        "end": 41,
+        "label": "Compare the three models in grayscale",
+        "caption": "V-JEPA 2.1-B led at 42.88%, followed by VideoMAE V2-B at 40.22%."
       }
     ]
   },
