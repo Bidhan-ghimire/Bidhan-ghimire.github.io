@@ -186,7 +186,8 @@ ${footer(prefix)}
   for (const p of projects) {
     const film = films[p.slug];
     const base = `../../media/${p.slug}`;
-    const captions = film.scenes.map(s=>`${vttTime(s.start)} --> ${vttTime(s.end)}\n${s.caption}`).join("\n\n");
+    const line = film.captionLine == null ? "" : ` line:${film.captionLine}%`;
+    const captions = film.scenes.map(s=>`${vttTime(s.start)} --> ${vttTime(s.end)}${line}\n${s.caption}`).join("\n\n");
     await save(`media/${p.slug}.vtt`,`WEBVTT\n\n${captions}`);
     const body = `<main id="main" class="wrap project-page">
       <a class="back-link" href="../../#projects">All research projects</a>

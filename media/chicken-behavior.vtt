@@ -1,25 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.000
+00:00:00.000 --> 00:00:05.000 line:85%
 These clips show wing flapping at four sites in slow motion.
 
-00:00:05.000 --> 00:00:10.000
+00:00:05.000 --> 00:00:10.000 line:85%
 I trained each classifier on three sites and tested it on the fourth.
 
-00:00:10.000 --> 00:00:17.000
+00:00:10.000 --> 00:00:17.000 line:85%
 V-JEPA-L rose from 21.20% with 150 labels to 46.51% with all labels.
 
-00:00:17.000 --> 00:00:23.000
+00:00:17.000 --> 00:00:23.000 line:85%
 With all training labels, V-JEPA-L led on average across four sites.
 
-00:00:23.000 --> 00:00:29.000
+00:00:23.000 --> 00:00:29.000 line:85%
 V-JEPA-L led at three sites. VideoMAE V2-B led at F03.
 
-00:00:29.000 --> 00:00:35.000
+00:00:29.000 --> 00:00:35.000 line:85%
 Shuffling frames cut mean macro-F1 from 46.51% to 23.75%.
 
-00:00:35.000 --> 00:00:41.000
+00:00:35.000 --> 00:00:41.000 line:85%
 V-JEPA-L fell from 46.51% in color to 32.13% in grayscale.
 
-00:00:41.000 --> 00:00:48.000
+00:00:41.000 --> 00:00:48.000 line:85%
 V-JEPA 2.1-B led at 42.88%, followed by VideoMAE V2-B at 40.22%.

@@ -37,6 +37,7 @@
   },
   "chicken-behavior": {
     "duration": 48,
+    "captionLine": 85,
     "posterAlt": "A chicken beside a feeder with its wings folded and then spread, in two frames from a ChickenAct video.",
     "scenes": [
       {
