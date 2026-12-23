@@ -16,6 +16,7 @@ async function build() {
   const filterOrder = ["Livestock", "Robotics", "Vision", "Breeding data", "Soil sensing"];
   const topics = [...new Set([...filterOrder, ...availableTopics])].filter(topic => availableTopics.has(topic));
   const esc = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const paragraphs = text => text.split("\n\n").map(part => `<p>${esc(part)}</p>`).join("\n");
   const formatDuration = seconds => `${Math.floor(Math.round(seconds) / 60)}:${String(Math.round(seconds) % 60).padStart(2, "0")}`;
   const play = '<span class="play-symbol" aria-hidden="true"></span>';
   async function save(path, contents) {
@@ -199,7 +200,7 @@ ${footer(prefix)}
         </div>
         <aside class="project-resources"><p class="small-label">Project resources</p>${p.links.map(([label,href],i)=>`<a ${i===0?'class="resource-main" ':''}href="${esc(href)}">${esc(label)}</a>`).join("\n")}</aside>
       </div>
-      <section class="findings"><div class="metric"><span>${esc(p.value)}</span><p>${esc(p.metric)}</p></div><div><h2>Research question</h2><p class="question">${esc(p.question)}</p><h2>Approach</h2><p>${esc(p.method)}</p><h2>Results</h2><p>${esc(p.result)}</p>${comparison(p.comparison)}</div></section>
+      <section class="findings"><div class="metric"><span>${esc(p.value)}</span><p>${esc(p.metric)}</p></div><div><h2>Research question</h2><p class="question">${esc(p.question)}</p><h2>Approach</h2>${paragraphs(p.method)}<h2>Results</h2>${paragraphs(p.result)}${comparison(p.comparison)}</div></section>
       <aside class="credits"><h2>Credits</h2><p>${esc(p.credit)}</p></aside>
     </main>`;
     await save(`projects/${p.slug}/index.html`,layout({prefix:"../../",path:`/projects/${p.slug}/`,title:`${p.title} | Bidhan Ghimire`,description:p.summary,body,socialImage:`media/${p.slug}.webp`}));

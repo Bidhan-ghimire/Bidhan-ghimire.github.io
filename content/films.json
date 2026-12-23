@@ -36,7 +36,7 @@
     ]
   },
   "chicken-behavior": {
-    "duration": 41,
+    "duration": 48,
     "posterAlt": "A chicken beside a feeder with its wings folded and then spread, in two frames from a ChickenAct video.",
     "scenes": [
       {
@@ -48,36 +48,42 @@
       {
         "start": 5,
         "end": 10,
-        "label": "A new site each time",
-        "caption": "I trained on three sites and tested on the fourth."
+        "label": "Train only the classifier",
+        "caption": "I trained each classifier on three sites and tested it on the fourth."
       },
       {
         "start": 10,
-        "end": 16,
-        "label": "Compare seven video models",
-        "caption": "V-JEPA-L scored highest across the four sites on average."
+        "end": 17,
+        "label": "Vary the number of labels",
+        "caption": "V-JEPA-L rose from 21.20% with 150 labels to 46.51% with all labels."
       },
       {
-        "start": 16,
-        "end": 22,
+        "start": 17,
+        "end": 23,
+        "label": "Compare seven video models",
+        "caption": "With all training labels, V-JEPA-L led on average across four sites."
+      },
+      {
+        "start": 23,
+        "end": 29,
         "label": "Look at each site",
         "caption": "V-JEPA-L led at three sites. VideoMAE V2-B led at F03."
       },
       {
-        "start": 22,
-        "end": 28,
+        "start": 29,
+        "end": 35,
         "label": "Change the order",
         "caption": "Shuffling frames cut mean macro-F1 from 46.51% to 23.75%."
       },
       {
-        "start": 28,
-        "end": 34,
+        "start": 35,
+        "end": 41,
         "label": "Remove color, keep the frame order",
         "caption": "V-JEPA-L fell from 46.51% in color to 32.13% in grayscale."
       },
       {
-        "start": 34,
-        "end": 41,
+        "start": 41,
+        "end": 48,
         "label": "Compare the three models in grayscale",
         "caption": "V-JEPA 2.1-B led at 42.88%, followed by VideoMAE V2-B at 40.22%."
       }

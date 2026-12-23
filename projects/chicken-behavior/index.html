@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f9f5">
   <title>Chicken behavior across farms | Bidhan Ghimire</title>
-  <meta name="description" content="I used 15,235 ChickenAct clips to test how well seven video models recognized 15 behaviors on farms left out of training.">
+  <meta name="description" content="I tested seven pretrained video models on new farms without fine-tuning them. I trained only a linear classifier for each model, starting with 150 labeled clips.">
   <link rel="canonical" href="https://bidhan-ghimire.github.io/projects/chicken-behavior/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Chicken behavior across farms | Bidhan Ghimire">
-  <meta property="og:description" content="I used 15,235 ChickenAct clips to test how well seven video models recognized 15 behaviors on farms left out of training.">
+  <meta property="og:description" content="I tested seven pretrained video models on new farms without fine-tuning them. I trained only a linear classifier for each model, starting with 150 labeled clips.">
   <meta property="og:url" content="https://bidhan-ghimire.github.io/projects/chicken-behavior/">
   <meta property="og:image" content="https://bidhan-ghimire.github.io/media/chicken-behavior.webp">
   <link rel="icon" href="../../assets/favicon.ico" sizes="any">
@@ -32,28 +32,33 @@
 </header>
 <main id="main" class="wrap project-page">
       <a class="back-link" href="../../#projects">All research projects</a>
-      <div class="detail-heading"><p class="eyebrow ruled">Video recognition <span> / </span> Independent benchmark</p><h1>Chicken behavior across farms</h1><p class="detail-intro">I used 15,235 ChickenAct clips to test how well seven video models recognized 15 behaviors on farms left out of training.</p></div>
+      <div class="detail-heading"><p class="eyebrow ruled">Video recognition <span> / </span> Independent benchmark</p><h1>Chicken behavior across farms</h1><p class="detail-intro">I tested seven pretrained video models on new farms without fine-tuning them. I trained only a linear classifier for each model, starting with 150 labeled clips.</p></div>
       <div class="project-layout">
         <div class="film-block" id="film"><video controls playsinline preload="none" poster="../../media/chicken-behavior.webp" width="1024" height="576" aria-label="Chicken behavior across farms project film" aria-description="A chicken beside a feeder with its wings folded and then spread, in two frames from a ChickenAct video.">
           <source src="../../media/chicken-behavior.mp4" type="video/mp4"><track kind="captions" src="../../media/chicken-behavior.vtt" srclang="en" label="English">
           <a href="../../media/chicken-behavior.mp4">Open project film</a>
-        </video><div class="film-foot"><span>Project film · 0:41 · Silent, captioned</span><a href="../../media/chicken-behavior.mp4">Open video file</a></div>
+        </video><div class="film-foot"><span>Project film · 0:48 · Silent, captioned</span><a href="../../media/chicken-behavior.mp4">Open video file</a></div>
         <details class="transcript" id="transcript"><summary>Film transcript</summary><ol><li><span>0:00</span><div><strong>Wing flapping</strong><p>These clips show wing flapping at four sites in slow motion.</p></div></li>
-<li><span>0:05</span><div><strong>A new site each time</strong><p>I trained on three sites and tested on the fourth.</p></div></li>
-<li><span>0:10</span><div><strong>Compare seven video models</strong><p>V-JEPA-L scored highest across the four sites on average.</p></div></li>
-<li><span>0:16</span><div><strong>Look at each site</strong><p>V-JEPA-L led at three sites. VideoMAE V2-B led at F03.</p></div></li>
-<li><span>0:22</span><div><strong>Change the order</strong><p>Shuffling frames cut mean macro-F1 from 46.51% to 23.75%.</p></div></li>
-<li><span>0:28</span><div><strong>Remove color, keep the frame order</strong><p>V-JEPA-L fell from 46.51% in color to 32.13% in grayscale.</p></div></li>
-<li><span>0:34</span><div><strong>Compare the three models in grayscale</strong><p>V-JEPA 2.1-B led at 42.88%, followed by VideoMAE V2-B at 40.22%.</p></div></li></ol></details>
+<li><span>0:05</span><div><strong>Train only the classifier</strong><p>I trained each classifier on three sites and tested it on the fourth.</p></div></li>
+<li><span>0:10</span><div><strong>Vary the number of labels</strong><p>V-JEPA-L rose from 21.20% with 150 labels to 46.51% with all labels.</p></div></li>
+<li><span>0:17</span><div><strong>Compare seven video models</strong><p>With all training labels, V-JEPA-L led on average across four sites.</p></div></li>
+<li><span>0:23</span><div><strong>Look at each site</strong><p>V-JEPA-L led at three sites. VideoMAE V2-B led at F03.</p></div></li>
+<li><span>0:29</span><div><strong>Change the order</strong><p>Shuffling frames cut mean macro-F1 from 46.51% to 23.75%.</p></div></li>
+<li><span>0:35</span><div><strong>Remove color, keep the frame order</strong><p>V-JEPA-L fell from 46.51% in color to 32.13% in grayscale.</p></div></li>
+<li><span>0:41</span><div><strong>Compare the three models in grayscale</strong><p>V-JEPA 2.1-B led at 42.88%, followed by VideoMAE V2-B at 40.22%.</p></div></li></ol></details>
         </div>
         <aside class="project-resources"><p class="small-label">Project resources</p><a class="resource-main" href="https://github.com/Bidhan-ghimire/chickenact-video-benchmark">Code and results</a>
 <a href="https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/README.md">Reproducibility guide</a>
+<a href="https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/results/summary.csv">Scores by training set size</a>
 <a href="https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/results/temporal/summary.csv">Frame order and grayscale scores</a>
 <a href="https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/results/behaviors.csv">Scores by behavior</a>
+<a href="https://doi.org/10.1016/j.compag.2026.112771">Original ChickenVerse paper</a>
 <a href="https://doi.org/10.5281/zenodo.20672799">ChickenVerse dataset</a>
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></aside>
       </div>
-      <section class="findings"><div class="metric"><span>46.51%</span><p>Mean macro-F1 for V-JEPA-L across four test sites with all training labels</p></div><div><h2>Research question</h2><p class="question">Which video models recognize chicken behavior most consistently across farms with different camera angles, lighting and flooring?</p><h2>Approach</h2><p>I grouped the ChickenAct videos by recording site, keeping two collections from the same research pens together. I trained on three sites and tested on the fourth, rotating through all four sites. Each model saw the same 16 frames per clip. I kept the pretrained video encoders frozen and trained a linear classifier with 150, 600, 2,400 or all available labeled clips. For the top three models, I changed the test clips while keeping the trained classifiers fixed.</p><h2>Results</h2><p>V-JEPA-L led at three sites and averaged 46.51% macro-F1. VideoMAE V2-B was the most consistent across sites, scoring 43.15% to 47.09%. For V-JEPA-L, shuffling frames reduced the mean to 23.75%. Removing color while keeping frame order intact gave 32.13%. In grayscale, V-JEPA 2.1-B had the highest four-site mean at 42.88%, followed by VideoMAE V2-B at 40.22%. VideoMAE V2-B still led at F03, scoring 48.76% in grayscale and 47.09% in color.</p><table class="comparison">
+      <section class="findings"><div class="metric"><span>46.51%</span><p>Mean macro-F1 for V-JEPA-L across four test sites with all training labels</p></div><div><h2>Research question</h2><p class="question">How well can a classifier distinguish 15 chicken behaviors on a new farm using features the video model learned during pretraining?</p><h2>Approach</h2><p>Amirivojdan et al. fine-tuned their video models end to end on ChickenAct. I kept each video encoder frozen and trained a linear classifier on its features. This approach, called linear probing, let me vary the number of labeled clips while keeping the features fixed.</p>
+<p>I grouped 15,235 clips by site, keeping two collections from the same research pens together. Each encoder saw the same 16 frames per clip. I trained each classifier on 150, 600, 2,400 or all available labeled clips from three sites and tested it on the fourth. Each site served as the test site in turn.</p><h2>Results</h2><p>With 150 labeled clips, V-JEPA 2.1-B led with 22.83% mean macro-F1. V-JEPA-L rose from 21.20% with 150 clips to 46.51% with all training labels, leading at three of the four sites. VideoMAE V2-B was the most consistent across sites, scoring 43.15% to 47.09%.</p>
+<p>I then kept the three leading classifiers fixed and changed only the test videos. Shuffling frames cut V-JEPA-L’s mean macro-F1 to 23.75%. Removing color while preserving frame order brought it to 32.13%. V-JEPA 2.1-B led in grayscale at 42.88%, followed by VideoMAE V2-B at 40.22%. At F03, VideoMAE V2-B still led, scoring 48.76% in grayscale and 47.09% in color.</p><table class="comparison">
       <caption>Macro-F1 by test site with all training labels</caption>
       <thead><tr><th scope="col">Site</th><th scope="col">V-JEPA-L</th><th scope="col">VideoMAE V2-B</th></tr></thead>
       <tbody><tr><th scope="row">JARTU</th><td><div class="score">

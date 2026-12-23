@@ -58,13 +58,13 @@
       "Vision"
     ],
     "type": "Independent benchmark",
-    "summary": "I used 15,235 ChickenAct clips to test how well seven video models recognized 15 behaviors on farms left out of training.",
-    "question": "Which video models recognize chicken behavior most consistently across farms with different camera angles, lighting and flooring?",
-    "method": "I grouped the ChickenAct videos by recording site, keeping two collections from the same research pens together. I trained on three sites and tested on the fourth, rotating through all four sites. Each model saw the same 16 frames per clip. I kept the pretrained video encoders frozen and trained a linear classifier with 150, 600, 2,400 or all available labeled clips. For the top three models, I changed the test clips while keeping the trained classifiers fixed.",
+    "summary": "I tested seven pretrained video models on new farms without fine-tuning them. I trained only a linear classifier for each model, starting with 150 labeled clips.",
+    "question": "How well can a classifier distinguish 15 chicken behaviors on a new farm using features the video model learned during pretraining?",
+    "method": "Amirivojdan et al. fine-tuned their video models end to end on ChickenAct. I kept each video encoder frozen and trained a linear classifier on its features. This approach, called linear probing, let me vary the number of labeled clips while keeping the features fixed.\n\nI grouped 15,235 clips by site, keeping two collections from the same research pens together. Each encoder saw the same 16 frames per clip. I trained each classifier on 150, 600, 2,400 or all available labeled clips from three sites and tested it on the fourth. Each site served as the test site in turn.",
     "value": "46.51%",
     "metric": "Mean macro-F1 for V-JEPA-L across four test sites with all training labels",
-    "result": "V-JEPA-L led at three sites and averaged 46.51% macro-F1. VideoMAE V2-B was the most consistent across sites, scoring 43.15% to 47.09%. For V-JEPA-L, shuffling frames reduced the mean to 23.75%. Removing color while keeping frame order intact gave 32.13%. In grayscale, V-JEPA 2.1-B had the highest four-site mean at 42.88%, followed by VideoMAE V2-B at 40.22%. VideoMAE V2-B still led at F03, scoring 48.76% in grayscale and 47.09% in color.",
-    "cvSummary": "Tested seven video encoders on 15,235 ChickenAct clips. V-JEPA-L led on average, while VideoMAE V2-B was the most consistent across four sites.",
+    "result": "With 150 labeled clips, V-JEPA 2.1-B led with 22.83% mean macro-F1. V-JEPA-L rose from 21.20% with 150 clips to 46.51% with all training labels, leading at three of the four sites. VideoMAE V2-B was the most consistent across sites, scoring 43.15% to 47.09%.\n\nI then kept the three leading classifiers fixed and changed only the test videos. Shuffling frames cut V-JEPA-L’s mean macro-F1 to 23.75%. Removing color while preserving frame order brought it to 32.13%. V-JEPA 2.1-B led in grayscale at 42.88%, followed by VideoMAE V2-B at 40.22%. At F03, VideoMAE V2-B still led, scoring 48.76% in grayscale and 47.09% in color.",
+    "cvSummary": "Trained linear classifiers on features from seven frozen video encoders. Across four sites, V-JEPA-L’s mean macro-F1 rose from 21.20% with 150 labeled clips to 46.51% with all training labels.",
     "comparison": {
       "title": "Macro-F1 by test site with all training labels",
       "row": "Site",
@@ -87,12 +87,20 @@
         "https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/README.md"
       ],
       [
+        "Scores by training set size",
+        "https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/results/summary.csv"
+      ],
+      [
         "Frame order and grayscale scores",
         "https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/results/temporal/summary.csv"
       ],
       [
         "Scores by behavior",
         "https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/results/behaviors.csv"
+      ],
+      [
+        "Original ChickenVerse paper",
+        "https://doi.org/10.1016/j.compag.2026.112771"
       ],
       [
         "ChickenVerse dataset",
