@@ -1,4 +1,76 @@
 {
+  "pig-posture": {
+    "duration": 27,
+    "posterAlt": "A 3D point cloud shows two pigs lying side by side, one in teal and the other in orange.",
+    "scenes": [
+      {
+        "start": 0,
+        "end": 4.5,
+        "label": "A shared boundary",
+        "caption": "Two pigs touch and form one cluster of points."
+      },
+      {
+        "start": 4.5,
+        "end": 10,
+        "label": "Separate the pigs",
+        "caption": "A 3D watershed uses one marker per pig to separate them."
+      },
+      {
+        "start": 10,
+        "end": 15,
+        "label": "Read the posture",
+        "caption": "One pig rests on its chest. The other lies on its side."
+      },
+      {
+        "start": 15,
+        "end": 21,
+        "label": "Compare three depth images",
+        "caption": "I filled small gaps between points on the same pig."
+      },
+      {
+        "start": 21,
+        "end": 27,
+        "label": "Test on the other pen",
+        "caption": "Mean weighted F1 rose from 45.81% to 60.97% across pens."
+      }
+    ]
+  },
+  "chicken-behavior": {
+    "duration": 28,
+    "posterAlt": "A chicken beside a feeder with its wings folded and then spread, in two frames from a ChickenAct video.",
+    "scenes": [
+      {
+        "start": 0,
+        "end": 5,
+        "label": "Wing flapping",
+        "caption": "These clips show wing flapping at four sites in slow motion."
+      },
+      {
+        "start": 5,
+        "end": 10,
+        "label": "A new site each time",
+        "caption": "I trained on three sites and tested on the fourth."
+      },
+      {
+        "start": 10,
+        "end": 16,
+        "label": "Compare seven video models",
+        "caption": "V-JEPA-L scored highest across the four sites on average."
+      },
+      {
+        "start": 16,
+        "end": 22,
+        "label": "Look at each site",
+        "caption": "V-JEPA-L led at three sites. VideoMAE V2-B led at F03."
+      },
+      {
+        "start": 22,
+        "end": 28,
+        "label": "Change the order",
+        "caption": "Shuffling frames cut mean macro-F1 from 46.51% to 23.75%."
+      }
+    ]
+  },
   "cotton-boll-detection": {
     "duration": 24,
     "posterAlt": "Green boxes outline white cotton bolls detected among dry stems in a field image.",

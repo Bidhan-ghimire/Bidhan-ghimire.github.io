@@ -1,5 +1,106 @@
 [
   {
+    "slug": "pig-posture",
+    "title": "Pig posture in group pens",
+    "label": "3D vision",
+    "topics": [
+      "Livestock",
+      "Vision"
+    ],
+    "type": "Independent study",
+    "summary": "I separated touching pigs in 3D to test whether a model trained on one pen could recognize four postures in another.",
+    "question": "Can depth images distinguish pigs lying on their sides, resting on their chests, sitting or standing when several animals share a pen?",
+    "method": "Rahman et al. studied sow posture in individual farrowing stalls. I adapted the point cloud method of Paudel et al. to remove the background and group nearby points. When pigs touched, I used the center of each annotated box as a marker for 3D watershed segmentation. I filled small gaps in each pig’s surface and mapped height to color using the Jet color scale.",
+    "value": "60.97%",
+    "metric": "Mean weighted F1 for four postures with reconstructed surfaces, averaged over both test pens",
+    "result": "I trained YOLO11m-cls on one pen and tested on the other, then switched pens. Across 3,804 observations, mean weighted F1 rose from 45.81% with bounding boxes to 51.15% with watershed segmentation and 60.97% with reconstructed surfaces. Most of the gain came from testing on Pen 1. Both pens were recorded on one day, and sitting remained hard to recognize.",
+    "cvSummary": "Compared three ways to represent 3,804 observations of pigs in two pens. Reconstructing each pig’s surface raised mean weighted F1 from 45.81% to 60.97%.",
+    "comparison": {
+      "title": "Weighted F1 by test pen",
+      "row": "Depth image",
+      "series": ["Pen 1", "Pen 2"],
+      "rows": [
+        ["Bounding box", 38.57, 53.04],
+        ["Watershed", 59.99, 42.31],
+        ["Dense watershed", 68.30, 53.65]
+      ]
+    },
+    "credit": "I conducted this study independently, drawing on two papers coauthored by Tami Brown-Brandl. The depth images and annotations come from Bhujel et al. (2025), A Computer Vision Dataset for Gilts’ Daily Activity Monitoring and Tracking. The dataset and examples shown here are for research use only.",
+    "links": [
+      [
+        "Code and results",
+        "https://github.com/Bidhan-ghimire/cross-pen-pig-posture-classification"
+      ],
+      [
+        "Reproducibility guide",
+        "https://github.com/Bidhan-ghimire/cross-pen-pig-posture-classification/blob/main/reproducibility/README.md"
+      ],
+      [
+        "Sow posture · Rahman et al.",
+        "https://digitalcommons.unl.edu/biosysengfacpub/965/"
+      ],
+      [
+        "Pig identification · Paudel et al.",
+        "https://doi.org/10.1016/j.atech.2025.101545"
+      ],
+      [
+        "Gilt Posture Dataset",
+        "https://huggingface.co/datasets/anilbhujel/Gilt_posture_dataset"
+      ]
+    ]
+  },
+  {
+    "slug": "chicken-behavior",
+    "title": "Chicken behavior across farms",
+    "label": "Video recognition",
+    "topics": [
+      "Livestock",
+      "Vision"
+    ],
+    "type": "Independent benchmark",
+    "summary": "I used 15,235 ChickenAct clips to test how well seven video models recognized 15 behaviors on farms left out of training.",
+    "question": "Which video models recognize chicken behavior most consistently across farms with different camera angles, lighting and flooring?",
+    "method": "I grouped the ChickenAct videos by recording site, keeping two collections from the same research pens together. I trained on three sites and tested on the fourth, rotating through all four sites. Each model saw the same 16 frames per clip. I kept the pretrained video encoders frozen and trained a linear classifier with 150, 600, 2,400 or all available labeled clips.",
+    "value": "46.51%",
+    "metric": "Mean macro-F1 for V-JEPA-L across four test sites with all training labels",
+    "result": "V-JEPA-L led at three sites and had the highest average score. VideoMAE V2-B was the most consistent across sites. Its scores ranged from 43.15% to 47.09%, and it led at site F03. Timing mattered, too. Shuffling the same 16 frames reduced V-JEPA-L’s mean macro-F1 from 46.51% to 23.75%.",
+    "cvSummary": "Tested seven video encoders on 15,235 ChickenAct clips. V-JEPA-L led on average, while VideoMAE V2-B was the most consistent across four sites.",
+    "comparison": {
+      "title": "Macro-F1 by test site with all training labels",
+      "row": "Site",
+      "series": ["V-JEPA-L", "VideoMAE V2-B"],
+      "rows": [
+        ["JARTU", 49.57, 43.83],
+        ["F02", 52.87, 46.93],
+        ["F03", 34.17, 47.09],
+        ["F04", 49.46, 43.15]
+      ]
+    },
+    "credit": "Independent benchmark by Bidhan Ghimire. The film shows wing flapping at four sites using clips from ChickenAct, part of ChickenVerse by Amirivojdan et al. I slowed the clips for comparison and rearranged frames to illustrate the timing test. The adapted video and poster are shared under CC BY-NC-SA 4.0.",
+    "links": [
+      [
+        "Code and results",
+        "https://github.com/Bidhan-ghimire/chickenact-video-benchmark"
+      ],
+      [
+        "Reproducibility guide",
+        "https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/README.md"
+      ],
+      [
+        "Scores by behavior",
+        "https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/results/behaviors.csv"
+      ],
+      [
+        "ChickenVerse dataset",
+        "https://doi.org/10.5281/zenodo.20672799"
+      ],
+      [
+        "CC BY-NC-SA 4.0",
+        "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      ]
+    ]
+  },
+  {
     "slug": "cotton-boll-detection",
     "title": "Beyond Contrastive Learning: Hybrid Self-Supervised Pretraining for Cotton Boll Detection",
     "label": "Self-supervised learning",

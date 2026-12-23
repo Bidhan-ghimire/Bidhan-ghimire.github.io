@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+These clips show wing flapping at four sites in slow motion.
+
+00:00:05.000 --> 00:00:10.000
+I trained on three sites and tested on the fourth.
+
+00:00:10.000 --> 00:00:16.000
+V-JEPA-L scored highest across the four sites on average.
+
+00:00:16.000 --> 00:00:22.000
+V-JEPA-L led at three sites. VideoMAE V2-B led at F03.
+
+00:00:22.000 --> 00:00:28.000
+Shuffling frames cut mean macro-F1 from 46.51% to 23.75%.

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>Chicken behavior across farms | Bidhan Ghimire</title>
+  <meta name="description" content="I used 15,235 ChickenAct clips to test how well seven video models recognized 15 behaviors on farms left out of training.">
+  <link rel="canonical" href="https://bidhan-ghimire.github.io/projects/chicken-behavior/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chicken behavior across farms | Bidhan Ghimire">
+  <meta property="og:description" content="I used 15,235 ChickenAct clips to test how well seven video models recognized 15 behaviors on farms left out of training.">
+  <meta property="og:url" content="https://bidhan-ghimire.github.io/projects/chicken-behavior/">
+  <meta property="og:image" content="https://bidhan-ghimire.github.io/media/chicken-behavior.webp">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../" aria-label="Bidhan Ghimire, home"><span class="monogram" aria-hidden="true">bg</span><span>Bidhan Ghimire</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#writing">Writing</a>
+      <a href="../../cv/">CV</a>
+      <a class="nav-contact" href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap project-page">
+      <a class="back-link" href="../../#projects">All research projects</a>
+      <div class="detail-heading"><p class="eyebrow ruled">Video recognition <span> / </span> Independent benchmark</p><h1>Chicken behavior across farms</h1><p class="detail-intro">I used 15,235 ChickenAct clips to test how well seven video models recognized 15 behaviors on farms left out of training.</p></div>
+      <div class="project-layout">
+        <div class="film-block" id="film"><video controls playsinline preload="none" poster="../../media/chicken-behavior.webp" width="1024" height="576" aria-label="Chicken behavior across farms project film" aria-description="A chicken beside a feeder with its wings folded and then spread, in two frames from a ChickenAct video.">
+          <source src="../../media/chicken-behavior.mp4" type="video/mp4"><track kind="captions" src="../../media/chicken-behavior.vtt" srclang="en" label="English">
+          <a href="../../media/chicken-behavior.mp4">Open project film</a>
+        </video><div class="film-foot"><span>Project film · 0:28 · Silent, captioned</span><a href="../../media/chicken-behavior.mp4">Open video file</a></div>
+        <details class="transcript" id="transcript"><summary>Film transcript</summary><ol><li><span>0:00</span><div><strong>Wing flapping</strong><p>These clips show wing flapping at four sites in slow motion.</p></div></li>
+<li><span>0:05</span><div><strong>A new site each time</strong><p>I trained on three sites and tested on the fourth.</p></div></li>
+<li><span>0:10</span><div><strong>Compare seven video models</strong><p>V-JEPA-L scored highest across the four sites on average.</p></div></li>
+<li><span>0:16</span><div><strong>Look at each site</strong><p>V-JEPA-L led at three sites. VideoMAE V2-B led at F03.</p></div></li>
+<li><span>0:22</span><div><strong>Change the order</strong><p>Shuffling frames cut mean macro-F1 from 46.51% to 23.75%.</p></div></li></ol></details>
+        </div>
+        <aside class="project-resources"><p class="small-label">Project resources</p><a class="resource-main" href="https://github.com/Bidhan-ghimire/chickenact-video-benchmark">Code and results</a>
+<a href="https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/README.md">Reproducibility guide</a>
+<a href="https://github.com/Bidhan-ghimire/chickenact-video-benchmark/blob/main/reproducibility/results/behaviors.csv">Scores by behavior</a>
+<a href="https://doi.org/10.5281/zenodo.20672799">ChickenVerse dataset</a>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></aside>
+      </div>
+      <section class="findings"><div class="metric"><span>46.51%</span><p>Mean macro-F1 for V-JEPA-L across four test sites with all training labels</p></div><div><h2>Research question</h2><p class="question">Which video models recognize chicken behavior most consistently across farms with different camera angles, lighting and flooring?</p><h2>Approach</h2><p>I grouped the ChickenAct videos by recording site, keeping two collections from the same research pens together. I trained on three sites and tested on the fourth, rotating through all four sites. Each model saw the same 16 frames per clip. I kept the pretrained video encoders frozen and trained a linear classifier with 150, 600, 2,400 or all available labeled clips.</p><h2>Results</h2><p>V-JEPA-L led at three sites and had the highest average score. VideoMAE V2-B was the most consistent across sites. Its scores ranged from 43.15% to 47.09%, and it led at site F03. Timing mattered, too. Shuffling the same 16 frames reduced V-JEPA-L’s mean macro-F1 from 46.51% to 23.75%.</p><table class="comparison">
+      <caption>Macro-F1 by test site with all training labels</caption>
+      <thead><tr><th scope="col">Site</th><th scope="col">V-JEPA-L</th><th scope="col">VideoMAE V2-B</th></tr></thead>
+      <tbody><tr><th scope="row">JARTU</th><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="49.57" height="6" fill="#286d58"/>
+      </svg><span>49.57%</span></div></td><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="43.83" height="6" fill="#9b4a29"/>
+      </svg><span>43.83%</span></div></td></tr><tr><th scope="row">F02</th><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="52.87" height="6" fill="#286d58"/>
+      </svg><span>52.87%</span></div></td><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="46.93" height="6" fill="#9b4a29"/>
+      </svg><span>46.93%</span></div></td></tr><tr><th scope="row">F03</th><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="34.17" height="6" fill="#286d58"/>
+      </svg><span>34.17%</span></div></td><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="47.09" height="6" fill="#9b4a29"/>
+      </svg><span>47.09%</span></div></td></tr><tr><th scope="row">F04</th><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="49.46" height="6" fill="#286d58"/>
+      </svg><span>49.46%</span></div></td><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="43.15" height="6" fill="#9b4a29"/>
+      </svg><span>43.15%</span></div></td></tr></tbody>
+    </table></div></section>
+      <aside class="credits"><h2>Credits</h2><p>Independent benchmark by Bidhan Ghimire. The film shows wing flapping at four sites using clips from ChickenAct, part of ChickenVerse by Amirivojdan et al. I slowed the clips for comparison and rearranged frames to illustrate the timing test. The adapted video and poster are shared under CC BY-NC-SA 4.0.</p></aside>
+    </main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="footer-name" href="../../">Bidhan Ghimire</a>
+      <div><a href="https://github.com/Bidhan-ghimire">GitHub</a><a href="https://www.linkedin.com/in/bidhan-ghimire">LinkedIn</a></div></div></footer>
+</body>
+</html>

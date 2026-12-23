@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>Pig posture in group pens | Bidhan Ghimire</title>
+  <meta name="description" content="I separated touching pigs in 3D to test whether a model trained on one pen could recognize four postures in another.">
+  <link rel="canonical" href="https://bidhan-ghimire.github.io/projects/pig-posture/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pig posture in group pens | Bidhan Ghimire">
+  <meta property="og:description" content="I separated touching pigs in 3D to test whether a model trained on one pen could recognize four postures in another.">
+  <meta property="og:url" content="https://bidhan-ghimire.github.io/projects/pig-posture/">
+  <meta property="og:image" content="https://bidhan-ghimire.github.io/media/pig-posture.webp">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="preload" href="../../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../" aria-label="Bidhan Ghimire, home"><span class="monogram" aria-hidden="true">bg</span><span>Bidhan Ghimire</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#writing">Writing</a>
+      <a href="../../cv/">CV</a>
+      <a class="nav-contact" href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap project-page">
+      <a class="back-link" href="../../#projects">All research projects</a>
+      <div class="detail-heading"><p class="eyebrow ruled">3D vision <span> / </span> Independent study</p><h1>Pig posture in group pens</h1><p class="detail-intro">I separated touching pigs in 3D to test whether a model trained on one pen could recognize four postures in another.</p></div>
+      <div class="project-layout">
+        <div class="film-block" id="film"><video controls playsinline preload="none" poster="../../media/pig-posture.webp" width="1024" height="576" aria-label="Pig posture in group pens project film" aria-description="A 3D point cloud shows two pigs lying side by side, one in teal and the other in orange.">
+          <source src="../../media/pig-posture.mp4" type="video/mp4"><track kind="captions" src="../../media/pig-posture.vtt" srclang="en" label="English">
+          <a href="../../media/pig-posture.mp4">Open project film</a>
+        </video><div class="film-foot"><span>Project film · 0:27 · Silent, captioned</span><a href="../../media/pig-posture.mp4">Open video file</a></div>
+        <details class="transcript" id="transcript"><summary>Film transcript</summary><ol><li><span>0:00</span><div><strong>A shared boundary</strong><p>Two pigs touch and form one cluster of points.</p></div></li>
+<li><span>0:04</span><div><strong>Separate the pigs</strong><p>A 3D watershed uses one marker per pig to separate them.</p></div></li>
+<li><span>0:10</span><div><strong>Read the posture</strong><p>One pig rests on its chest. The other lies on its side.</p></div></li>
+<li><span>0:15</span><div><strong>Compare three depth images</strong><p>I filled small gaps between points on the same pig.</p></div></li>
+<li><span>0:21</span><div><strong>Test on the other pen</strong><p>Mean weighted F1 rose from 45.81% to 60.97% across pens.</p></div></li></ol></details>
+        </div>
+        <aside class="project-resources"><p class="small-label">Project resources</p><a class="resource-main" href="https://github.com/Bidhan-ghimire/cross-pen-pig-posture-classification">Code and results</a>
+<a href="https://github.com/Bidhan-ghimire/cross-pen-pig-posture-classification/blob/main/reproducibility/README.md">Reproducibility guide</a>
+<a href="https://digitalcommons.unl.edu/biosysengfacpub/965/">Sow posture · Rahman et al.</a>
+<a href="https://doi.org/10.1016/j.atech.2025.101545">Pig identification · Paudel et al.</a>
+<a href="https://huggingface.co/datasets/anilbhujel/Gilt_posture_dataset">Gilt Posture Dataset</a></aside>
+      </div>
+      <section class="findings"><div class="metric"><span>60.97%</span><p>Mean weighted F1 for four postures with reconstructed surfaces, averaged over both test pens</p></div><div><h2>Research question</h2><p class="question">Can depth images distinguish pigs lying on their sides, resting on their chests, sitting or standing when several animals share a pen?</p><h2>Approach</h2><p>Rahman et al. studied sow posture in individual farrowing stalls. I adapted the point cloud method of Paudel et al. to remove the background and group nearby points. When pigs touched, I used the center of each annotated box as a marker for 3D watershed segmentation. I filled small gaps in each pig’s surface and mapped height to color using the Jet color scale.</p><h2>Results</h2><p>I trained YOLO11m-cls on one pen and tested on the other, then switched pens. Across 3,804 observations, mean weighted F1 rose from 45.81% with bounding boxes to 51.15% with watershed segmentation and 60.97% with reconstructed surfaces. Most of the gain came from testing on Pen 1. Both pens were recorded on one day, and sitting remained hard to recognize.</p><table class="comparison">
+      <caption>Weighted F1 by test pen</caption>
+      <thead><tr><th scope="col">Depth image</th><th scope="col">Pen 1</th><th scope="col">Pen 2</th></tr></thead>
+      <tbody><tr><th scope="row">Bounding box</th><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="38.57" height="6" fill="#286d58"/>
+      </svg><span>38.57%</span></div></td><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="53.04" height="6" fill="#9b4a29"/>
+      </svg><span>53.04%</span></div></td></tr><tr><th scope="row">Watershed</th><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="59.99" height="6" fill="#286d58"/>
+      </svg><span>59.99%</span></div></td><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="42.31" height="6" fill="#9b4a29"/>
+      </svg><span>42.31%</span></div></td></tr><tr><th scope="row">Dense watershed</th><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="68.3" height="6" fill="#286d58"/>
+      </svg><span>68.30%</span></div></td><td><div class="score">
+      <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="6" fill="#e1e7dc"/>
+        <rect width="53.65" height="6" fill="#9b4a29"/>
+      </svg><span>53.65%</span></div></td></tr></tbody>
+    </table></div></section>
+      <aside class="credits"><h2>Credits</h2><p>I conducted this study independently, drawing on two papers coauthored by Tami Brown-Brandl. The depth images and annotations come from Bhujel et al. (2025), A Computer Vision Dataset for Gilts’ Daily Activity Monitoring and Tracking. The dataset and examples shown here are for research use only.</p></aside>
+    </main>
+<footer class="site-footer"><div class="wrap footer-inner"><a class="footer-name" href="../../">Bidhan Ghimire</a>
+      <div><a href="https://github.com/Bidhan-ghimire">GitHub</a><a href="https://www.linkedin.com/in/bidhan-ghimire">LinkedIn</a></div></div></footer>
+</body>
+</html>

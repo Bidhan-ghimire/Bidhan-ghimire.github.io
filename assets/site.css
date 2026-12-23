@@ -99,6 +99,11 @@ em { font-weight: 400; }
 .filters button[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: white; }
 .filters button[aria-pressed="false"]:hover { background: #e0e8dd; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.55rem 1.6rem; margin-top: 1.55rem; }
+@media (min-width: 951px) {
+  .filters:has([data-filter="Livestock"][aria-pressed="true"]) + .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .project-card { min-width: 0; }
 .film-cover { display: block; position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: .28rem; background: #d4ddd2; outline-offset: 4px; box-shadow: 0 0 0 1px #14291c14; }
 .film-cover img { height: 100%; width: 100%; object-fit: cover; transition: transform .3s ease; }
@@ -170,6 +175,17 @@ body:has(.film-dialog[open]) { overflow: hidden; }
 .findings h2, .credits h2 { font-size: 1.95rem; line-height: 1.15; }
 .findings div:not(.metric) > p { margin: .5rem 0 1.55rem; color: var(--muted); line-height: 1.68; max-width: 46rem; }
 .findings .question { font-size: 1.15rem; }
+.comparison { width: 100%; max-width: 46rem; border-collapse: collapse; margin: 0 0 1.55rem; font-size: .95rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.comparison caption { text-align: left; font-weight: 620; margin-bottom: .7rem; }
+.comparison tr { border-bottom: 1px solid var(--line); }
+.comparison th, .comparison td { text-align: right; padding: .65rem 0 .65rem 1.5rem; }
+.comparison th { font-weight: 550; }
+.comparison thead { color: var(--muted); font-size: .875rem; }
+.comparison th:first-child { text-align: left; padding-left: 0; width: 29%; }
+.comparison td { width: 35.5%; }
+.comparison .score { display: flex; gap: .8rem; align-items: center; }
+.comparison svg { flex: 1; min-width: 0; height: .4rem; }
+.comparison .score span { min-width: 4.25em; }
 .credits { border-top: 1px solid var(--line); padding-top: 1.2rem; max-width: 62rem; }
 
 .cv-page { max-width: 62rem; padding-block: 3.5rem; }
@@ -185,6 +201,9 @@ body:has(.film-dialog[open]) { overflow: hidden; }
   .hero { padding-block: 5rem; }
 }
 @media (max-width: 950px) {
+  .comparison th, .comparison td { padding-left: .75rem; }
+  .comparison .score { flex-direction: column-reverse; gap: .35rem; align-items: flex-end; }
+  .comparison svg { width: 100%; flex: none; }
   .wrap { width: calc(100% - 3.5rem); }
   .hero { gap: 2rem; }
   .hero h1 { font-size: clamp(3.65rem, 7vw, 5rem); }
@@ -216,6 +235,9 @@ body:has(.film-dialog[open]) { overflow: hidden; }
   .cv-group { grid-template-columns: 1fr; gap: 1.1rem; }
 }
 @media (max-width: 510px) {
+  .comparison { font-size: .875rem; }
+  .comparison thead { font-size: .8rem; }
+  .comparison th, .comparison td { padding-left: .6rem; }
   .wrap { width: calc(100% - 2rem); }
   .brand { gap: .45rem; font-size: .94rem; }
   .monogram { width: 2rem; height: 2rem; font-size: 1.45rem; }
@@ -244,14 +266,17 @@ body:has(.film-dialog[open]) { overflow: hidden; }
   .site-header, .site-footer, .print-cv { display: none; }
   .wrap { width: 100%; }
   .cv-page { padding: 0; }
-  .cv-intro { padding-bottom: .7rem; }
-  .cv-intro h1 { font-size: 3rem; margin: .35rem 0; }
-  .cv-group { display: grid; grid-template-columns: 7.3rem 1fr; gap: 1rem; padding-block: .6rem; }
+  .cv-intro { padding-bottom: .55rem; display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  .cv-intro .eyebrow { display: none; }
+  .cv-intro h1 { font-size: 2.55rem; margin: 0 0 .18rem; }
+  .cv-intro > p:not(.eyebrow) { grid-column: 1 / -1; font-size: 1rem; }
+  .cv-links { grid-column: 2; grid-row: 1; margin: 0; }
+  .cv-group { display: grid; grid-template-columns: 7.3rem 1fr; gap: 1rem; padding-block: .45rem; }
   .cv-group > h2 { font-size: 1.3rem; }
   .cv-group h3 { font-size: 1.1rem; margin-block: .13rem; }
   .cv-group article { break-inside: avoid; }
-  .cv-group article + article { margin-top: .5rem; }
-  .cv-group article p:not(.small-label) { font-size: .83rem; line-height: 1.3; margin-top: .13rem; }
+  .cv-group article + article { margin-top: .38rem; }
+  .cv-group article p:not(.small-label) { font-size: .83rem; line-height: 1.25; margin-top: .1rem; }
   .cv-group > h2, .cv-group h3 { break-after: avoid; }
   .skip-link { display: none; }
 }

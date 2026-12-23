@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.500
+Two pigs touch and form one cluster of points.
+
+00:00:04.500 --> 00:00:10.000
+A 3D watershed uses one marker per pig to separate them.
+
+00:00:10.000 --> 00:00:15.000
+One pig rests on its chest. The other lies on its side.
+
+00:00:15.000 --> 00:00:21.000
+I filled small gaps between points on the same pig.
+
+00:00:21.000 --> 00:00:27.000
+Mean weighted F1 rose from 45.81% to 60.97% across pens.

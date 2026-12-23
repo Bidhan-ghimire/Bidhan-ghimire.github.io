@@ -4,18 +4,29 @@ function initializePortfolio() {
     const cards = [...document.querySelectorAll(".project-card")];
     const count = document.querySelector(".project-count");
     const filterButtons = [...filterBar.querySelectorAll("button")];
-    filterBar.addEventListener("click", event => {
-      const selected = event.target.closest("button[data-filter]");
-      if (!selected) return;
-      const topic = selected.dataset.filter;
+    function selectTopic(topic) {
       let visible = 0;
       for (const card of cards) {
         card.hidden = topic !== "All" && !card.dataset.topics.split("|").includes(topic);
         if (!card.hidden) visible++;
       }
-      for (const button of filterButtons) button.setAttribute("aria-pressed", String(button === selected));
+      for (const button of filterButtons) button.setAttribute("aria-pressed", String(button.dataset.filter === topic));
       count.textContent = `${visible} ${visible === 1 ? "project" : "projects"}`;
+    }
+    function followProjectLink() {
+      if (location.hash === "#livestock") selectTopic("Livestock");
+      else if (location.hash === "#projects" || !location.hash) selectTopic("All");
+    }
+    filterBar.addEventListener("click", event => {
+      const selected = event.target.closest("button[data-filter]");
+      if (!selected) return;
+      const topic = selected.dataset.filter;
+      selectTopic(topic);
+      if (topic === "Livestock") history.replaceState(null, "", "#livestock");
+      else if (location.hash === "#livestock") history.replaceState(null, "", "#projects");
     });
+    window.addEventListener("hashchange", followProjectLink);
+    followProjectLink();
     filterBar.hidden = false;
   }
   const featuredOptions = document.querySelector(".featured-options");
